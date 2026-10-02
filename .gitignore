@@ -1,0 +1,22 @@
+# Système
+.DS_Store
+
+# Dépendances et builds (chaque site)
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets : seul .env.example est versionné
+.env*
+!.env.example
+
+# Vercel
+.vercel
+
+# Liens locaux vers les agents Claude (hors du dépôt)
+.claude/agents
+demo*/.claude/agents

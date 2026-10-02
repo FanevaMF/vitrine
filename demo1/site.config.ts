@@ -189,7 +189,7 @@ export const serviceArea = {
   title: "Zone d’intervention",
   intro:
     "Nous intervenons dans les 9 arrondissements de Lyon et dans un rayon de 20 km autour de notre atelier (Lyon 3e). Hors zone ? Appelez-nous, on trouve souvent une solution.",
-  map: { src: "/images/carte-lyon.jpg", alt: "Carte de la métropole de Lyon et des communes desservies par Martin Plomberie" },
+  map: { src: "/images/carte-lyon.svg", alt: "Carte de la métropole de Lyon et des communes desservies par Martin Plomberie" },
   note: "Déplacement offert dans Lyon intra-muros pour tout chantier réalisé.",
   communes: [
     { name: "Lyon 1er", postalCode: "69001" },
@@ -987,7 +987,7 @@ export const pages = {
     infoTitle: "Nos coordonnées",
     hoursTitle: "Horaires",
     mapTitle: "Où nous trouver",
-    map: { src: "/images/carte-lyon.jpg", alt: "Carte de Lyon indiquant l’atelier de Martin Plomberie dans le 3e arrondissement" },
+    map: { src: "/images/carte-lyon.svg", alt: "Carte de Lyon indiquant l’atelier de Martin Plomberie dans le 3e arrondissement" },
   },
 
   legal: {
@@ -1128,7 +1128,7 @@ export const pages = {
 export const imageChecklist = [
   "/images/hero-plombier.jpg — plombier au travail, format paysage 1920×1080",
   "/images/gerant.jpg — portrait du gérant, format 4:5",
-  "/images/carte-lyon.jpg — carte de la métropole de Lyon",
+  "/images/carte-lyon.svg — carte de la métropole de Lyon (SVG généré, schéma indicatif)",
   "/images/services/{fuite,debouchage,chauffe-eau,wc-robinetterie,salle-de-bain}.jpg — 5 visuels 4:3",
   "/images/realisations/01..08-{avant,apres}.jpg — 8 paires cadrées à l’identique, 4:3",
 ];

@@ -30,8 +30,9 @@ Photos téléchargées le 2 octobre 2026, recadrées et compressées (JPEG ≤ 1
 | `realisations/08-avant.jpg` | Grenier vide | Mika Baumeister | https://unsplash.com/photos/0kF_ZmjFCQI | 4:3 |
 | `realisations/08-apres.jpg` | Robinetterie murale (recadrée sans le flacon de marque) | Peter Muniz | https://unsplash.com/photos/wfMM98Vggn0 | 4:3 |
 
-## Reste à fournir
-`carte-lyon.jpg`, `og-image.jpg`, favicon.
+## Visuels générés (sans téléchargement)
+- `carte-lyon.svg` : schéma indicatif de la métropole de Lyon, généré à partir de coordonnées approximatives des communes (pas une carte officielle).
+- Image de partage (`app/opengraph-image.tsx`), icônes (`app/icon.svg`, `app/apple-icon.tsx`, `app/favicon.ico`) : générées à partir du nom et des couleurs de `site.config.ts`.
 
 ## Personnes identifiables
 `gerant.jpg` montre le visage d'une personne réelle, présentée dans la démo comme le gérant fictif « Julien Martin ». Choix validé par le porteur du projet (décision V14). Ne pas réutiliser cette photo sur un site client.

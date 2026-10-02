@@ -5,6 +5,12 @@ import { formatAddressLines } from "@/lib/format";
 
 type PageSeoInput = { seo: Seo; path: string };
 
+/**
+ * Image de partage générée par app/opengraph-image.tsx. À répéter ici : un bloc openGraph défini par une page
+ * remplace celui hérité du layout, image comprise.
+ */
+const SHARE_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: `${business.name} — ${business.tagline}` };
+
 /** Metadata d'une page : title, description, canonical absolue, Open Graph, Twitter. */
 export function buildMetadata({ seo, path }: PageSeoInput): Metadata {
   const url = absoluteUrl(path);
@@ -19,8 +25,9 @@ export function buildMetadata({ seo, path }: PageSeoInput): Metadata {
       description: seo.description,
       siteName: business.name,
       locale: settings.locale.replace("-", "_"),
+      images: [SHARE_IMAGE],
     },
-    twitter: { card: "summary_large_image", title: seo.title, description: seo.description },
+    twitter: { card: "summary_large_image", title: seo.title, description: seo.description, images: [SHARE_IMAGE.url] },
   };
 }
 

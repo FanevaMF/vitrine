@@ -22,7 +22,7 @@
 | V10 | 02/10/2026 | **Hébergement : Vercel** | Valide P1 — à faire après la mise sur GitHub |
 | V11 | 02/10/2026 | **E-mails du formulaire : Resend** | Valide P2 — à faire après la mise sur GitHub |
 | V12 | 02/10/2026 | **Mettre le projet sur GitHub d'abord** | Avant Vercel et Resend |
-| V13 | 02/10/2026 | **Un seul dépôt privé `FanevaMF/vitrine`** | Tout le dossier (documents + demo1 + demo2) ; Vercel déploiera chaque démo depuis son sous-dossier (valide P8 pour la partie dépôt) |
+| V13 | 02/10/2026 | **Un seul dépôt privé `FanevaMF/vitrine`** | Tout le dossier (documents + demo1 + demo2) ; Vercel déploiera chaque démo depuis son sous-dossier. Ne tranche pas P8 (partage du code entre démos), qui reste en attente |
 
 ---
 

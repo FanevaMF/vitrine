@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { business, faq as generalFaq, pages, serviceArea, settings, type Faq, type Seo, type Service } from "@/site.config";
-import { absoluteUrl } from "@/lib/utils";
+import { absoluteUrl, siteUrl } from "@/lib/utils";
 import { formatAddressLines } from "@/lib/format";
 
 type PageSeoInput = { seo: Seo; path: string };
@@ -40,7 +40,7 @@ export function localBusinessJsonLd(): JsonLdObject {
     "@type": settings.schemaType,
     name: business.name,
     description: pages.home.seo.description,
-    url: business.url,
+    url: siteUrl(),
     telephone: business.phoneHref.replace("tel:", ""),
     email: business.email,
     foundingDate: String(business.foundedYear),
@@ -63,7 +63,7 @@ export function serviceJsonLd(service: Service): JsonLdObject {
     description: service.page.seo.description,
     url: absoluteUrl(`/services/${service.slug}`),
     areaServed: { "@type": "City", name: business.city },
-    provider: { "@type": settings.schemaType, name: business.name, url: business.url },
+    provider: { "@type": settings.schemaType, name: business.name, url: siteUrl() },
   };
 }
 

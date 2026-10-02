@@ -4,13 +4,14 @@ import "./globals.css";
 import { bodyFont, headingFont } from "@/lib/fonts";
 import { business, ctas, demoBanner, footer, mobileBar, navigation, pages, serviceArea, settings, theme, uiLabels } from "@/site.config";
 import { formatAddressLines, formatPhone } from "@/lib/format";
+import { siteUrl } from "@/lib/utils";
 import { DemoBanner } from "@/components/layout/DemoBanner";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileCallBar } from "@/components/layout/MobileCallBar";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(business.url),
+  metadataBase: new URL(siteUrl()),
   title: pages.home.seo.title,
   description: pages.home.seo.description,
   applicationName: business.name,

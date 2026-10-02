@@ -868,7 +868,7 @@ export const pages = {
     },
     h1: "Nos réalisations",
     intro:
-      "Chaque chantier est photographié avant et après, sous le même angle. Faites glisser le curseur pour comparer. Les photos de cette démonstration sont des illustrations.",
+      "Faites glisser le curseur pour comparer l’avant et l’après. Les photos de cette démonstration sont des exemples illustratifs, pas de vrais chantiers.",
     filterAll: "Tous",
     durationLabel: "Durée",
     cta: { title: "Un projet similaire ?", text: "Visite et devis gratuits sous 72 h." },

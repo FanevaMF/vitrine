@@ -5,7 +5,7 @@ import { PageIntro } from "@/components/sections/PageIntro";
 import { ProjectsList } from "@/components/sections/ProjectsList";
 import { withMediaAvailability } from "@/lib/images";
 import { buildMetadata } from "@/lib/seo";
-import { business, ctas, pages, projects, uiLabels } from "@/site.config";
+import { business, ctas, pages, projects, settings, uiLabels } from "@/site.config";
 
 export const metadata: Metadata = buildMetadata({ seo: pages.projects.seo, path: "/realisations" });
 
@@ -26,6 +26,7 @@ export default function ProjectsPage() {
         projects={withMediaAvailability(projects)}
         durationLabel={p.durationLabel}
         sliderLabels={uiLabels.projects}
+        exampleBadge={settings.isDemo ? uiLabels.projects.exampleBadge : undefined}
         filter={{ allLabel: p.filterAll, groupLabel: uiLabels.projects.filterLabel, countLabel: uiLabels.projects.count }}
       />
       <FinalCta

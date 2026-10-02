@@ -219,7 +219,7 @@ Chaque nouvelle palette est **recalculée** avant adoption (outil : script de co
    - Licences : usage commercial autorisé, attribution non obligatoire (créditer reste une bonne pratique). Interdit : revendre les photos telles quelles ou les proposer comme un service concurrent de la banque.
    - **Téléchargées et auto-hébergées** dans `public/images/` (jamais de lien direct vers la banque : performance, vie privée, risque de suppression).
    - Garder un fichier `public/images/CREDITS.md` : fichier, photographe, banque, URL d'origine, date de téléchargement.
-   - Privilégier : mains, outils, intérieurs, détails, véhicules sans plaque lisible, sans logo de marque visible. Éviter les visages identifiables : un visage de stock présenté comme « le gérant » d'une entreprise fictive est trompeur ; le bandeau démo doit rester visible.
+   - Privilégier : mains, outils, intérieurs, détails, véhicules sans plaque lisible, sans logo de marque visible. Visages identifiables : autorisés **dans les démos uniquement** (décision V14), avec le bandeau démo visible et les mentions « fictif » ; jamais sur un site client (photos réelles du professionnel).
    - Avant/après : ne pas associer deux photos différentes comme si c'était le même chantier. En démo, préférer des paires clairement illustratives ou une seule photo « après » avec légende « exemple ».
    - Pour un **site client** : remplacer par les photos réelles du professionnel dès que possible (§ 7.1).
 7. **Visuels de remplacement** (démos tant que les photos manquent) : dégradés de marque + motifs SVG + icônes, jamais d'image cassée.

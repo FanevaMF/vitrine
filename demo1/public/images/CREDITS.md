@@ -12,6 +12,10 @@ Photos téléchargées le 2 octobre 2026, recadrées et compressées (JPEG ≤ 1
 | `services/chauffe-eau.jpg` | Ballon d'eau chaude et clé | Marian Florinel Condruz | https://unsplash.com/photos/C-oYJoIfgCs | 4:3, 1200 px |
 | `services/wc-robinetterie.jpg` | Robinet et éclaboussure | Jacek Dylag | https://unsplash.com/photos/Vve7XkiUq_Y | 4:3, 1200 px |
 | `services/salle-de-bain.jpg` | Plombier de dos, salle de bain | bhagya laxmi | https://unsplash.com/photos/jaP5ClBdIyU | 4:3, 1200 px |
+| `gerant.jpg` | Artisan en bleu de travail, bras croisés | Divaris Shirichena | https://unsplash.com/photos/63TPRKUxhmA | 4:5, 960 px |
 
 ## Reste à fournir
-`gerant.jpg`, `carte-lyon.jpg`, `realisations/01…08-{avant,apres}.jpg`, `og-image.jpg`, favicon.
+`carte-lyon.jpg`, `realisations/01…08-{avant,apres}.jpg`, `og-image.jpg`, favicon.
+
+## Personnes identifiables
+`gerant.jpg` montre le visage d'une personne réelle, présentée dans la démo comme le gérant fictif « Julien Martin ». Choix validé par le porteur du projet (décision V14). Ne pas réutiliser cette photo sur un site client.

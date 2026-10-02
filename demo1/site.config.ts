@@ -831,7 +831,7 @@ export const pages = {
     },
     beforeAfter: {
       title: "Avant / après",
-      subtitle: "Glissez pour comparer. Quelques chantiers récents à Lyon et alentours.",
+      subtitle: "Glissez pour comparer. Exemples illustratifs de chantiers à Lyon et alentours.",
       projectSlugs: ["douche-italienne-croix-rousse", "chauffe-eau-thermodynamique-caluire"],
       linkLabel: "Voir toutes nos réalisations",
     },
@@ -1179,6 +1179,8 @@ export const uiLabels = {
     hint: "Glissez",
     filterLabel: "Filtrer par service",
     count: "{count} réalisation(s) affichée(s)",
+    /** Démo : chaque carte avant/après est marquée comme illustration (décision V9). */
+    exampleBadge: "Exemple illustratif",
   },
   form: {
     required: "Ce champ est obligatoire.",

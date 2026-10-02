@@ -42,11 +42,12 @@ export function Header({ name, logoAria, navigation, navLabel, menuLabels, phone
           <HeaderNav items={navigation} label={navLabel} />
 
           <div className="hidden items-center gap-2 lg:flex xl:gap-3">
-            <Button href={phoneHref} variant="secondary" className="min-h-11 whitespace-nowrap py-2">
+            {/* Entre lg et xl, la place manque : le bouton d'appel n'affiche que l'icône (numéro lu par les lecteurs d'écran). */}
+            <Button href={phoneHref} variant="secondary" className="min-h-11 whitespace-nowrap py-2 lg:px-3 xl:px-6">
               <span className="sr-only">{callShort} : </span>
-              {phoneLabel}
+              <span className="sr-only xl:not-sr-only">{phoneLabel}</span>
             </Button>
-            <Button href={quote.href} className="min-h-11 whitespace-nowrap py-2">
+            <Button href={quote.href} className="min-h-11 whitespace-nowrap py-2 lg:px-4 xl:px-6">
               {quote.label}
             </Button>
           </div>

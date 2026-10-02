@@ -23,6 +23,7 @@
 | V11 | 02/10/2026 | **E-mails du formulaire : Resend** | Valide P2 — à faire après la mise sur GitHub |
 | V12 | 02/10/2026 | **Mettre le projet sur GitHub d'abord** | Avant Vercel et Resend |
 | V13 | 02/10/2026 | **Un seul dépôt privé `FanevaMF/vitrine`** | Tout le dossier (documents + demo1 + demo2) ; Vercel déploiera chaque démo depuis son sous-dossier. Ne tranche pas P8 (partage du code entre démos), qui reste en attente |
+| V14 | 02/10/2026 | **Portrait du gérant de `demo1` avec un visage** | Photo Unsplash `63TPRKUxhmA` (Divaris Shirichena), présentée comme le gérant fictif ; bandeau démo + mentions « fictif » ; à ne jamais réutiliser sur un site client (valide P7) |
 
 ---
 
@@ -67,7 +68,7 @@ Elles découlent de V4 et du cahier des charges. Le porteur du projet peut les c
 | P4 | Démos indexées ou `noindex` | `noindex` | Indexées | Phase 5 |
 | P5 | Domaine de démo | Sous-domaine du prestataire | Domaine dédié | Phase 8 |
 | P6 | ~~Avant/après des démos~~ | → validée (V9) | | |
-| P7 | Portrait du « gérant » de `demo1` | Plan serré de dos / mains, ou visuel neutre | Portrait de stock (déconseillé) | Phase 3 |
+| P7 | ~~Portrait du « gérant »~~ | → validée (V14) | | |
 | P8 | Mutualisation du code entre démos | Copie manuelle en V1 | Monorepo, dépôt « template » | `demo2` |
 | P9 | Langues | Français seul en V1 | Bilingue dès `demo2` | `demo2` |
 | P10 | **Métier et pays de `demo2`** | Électricien à Genève (Suisse romande) | Belgique ; autre métier | `demo2` |
@@ -91,4 +92,5 @@ Elles découlent de V4 et du cahier des charges. Le porteur du projet peut les c
 | Date | Changement |
 |---|---|
 | 02/10/2026 | Création : V1–V8, T1–T16, P1–P12, C1–C3 |
+| 02/10/2026 | Ajout de V14 (portrait avec visage) |
 | 02/10/2026 | Ajout de T17–T19 (corrections de la relecture de code) ; T7 remplacée par T17 |

@@ -20,11 +20,13 @@ type Props = {
   sliderLabels: { before: string; after: string; compare: string; hint: string };
   /** Si fourni, affiche le filtre par service (libellé « Tous » = filterAll). */
   filter?: { allLabel: string; groupLabel: string; countLabel: string };
+  /** Démo : badge affiché sur chaque carte pour signaler une photo d'illustration. */
+  exampleBadge?: string;
   /** Contenu après la liste (ex. lien « Voir toutes nos réalisations »). */
   footer?: ReactNode;
 };
 
-export function ProjectsList({ id, title, subtitle, projects, durationLabel, sliderLabels, filter, footer }: Props) {
+export function ProjectsList({ id, title, subtitle, projects, durationLabel, sliderLabels, filter, exampleBadge, footer }: Props) {
   const [active, setActive] = useState<string | null>(null);
   const services = useMemo(() => Array.from(new Set(projects.map((p) => p.service))), [projects]);
   const shown = active ? projects.filter((p) => p.service === active) : projects;
@@ -64,7 +66,12 @@ export function ProjectsList({ id, title, subtitle, projects, durationLabel, sli
             <Card as="article" interactive className="h-full p-4 sm:p-5">
               <BeforeAfterSlider before={p.before} after={p.after} labels={sliderLabels} available={p.available} />
               <div className="px-1 pb-1 pt-5">
-                <p className="inline-block rounded-full bg-accent-soft px-3 py-0.5 text-xs font-semibold text-brand">{p.service}</p>
+                <div className="flex flex-wrap gap-2">
+                  <p className="inline-block rounded-full bg-accent-soft px-3 py-0.5 text-xs font-semibold text-brand">{p.service}</p>
+                  {exampleBadge ? (
+                    <p className="inline-block rounded-full border border-line px-3 py-0.5 text-xs font-semibold text-muted">{exampleBadge}</p>
+                  ) : null}
+                </div>
                 <h3 className="mt-3 text-h3 font-bold">{p.title}</h3>
                 <p className="mt-1 text-sm text-muted">
                   {p.city} · {durationLabel} : {p.duration}

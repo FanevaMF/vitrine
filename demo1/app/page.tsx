@@ -13,7 +13,7 @@ import { Steps } from "@/components/sections/Steps";
 import { TrustBadges } from "@/components/sections/TrustBadges";
 import { withMediaAvailability } from "@/lib/images";
 import { buildMetadata, faqJsonLd, localBusinessJsonLd } from "@/lib/seo";
-import { business, ctas, faq, pages, projects, reviews, reviewsMeta, serviceArea, services, uiLabels } from "@/site.config";
+import { business, ctas, faq, pages, projects, reviews, reviewsMeta, serviceArea, services, settings, uiLabels } from "@/site.config";
 
 export const metadata: Metadata = buildMetadata({ seo: pages.home.seo, path: "/" });
 
@@ -54,6 +54,7 @@ export default function HomePage() {
         projects={withMediaAvailability(featured)}
         durationLabel={pages.projects.durationLabel}
         sliderLabels={uiLabels.projects}
+        exampleBadge={settings.isDemo ? uiLabels.projects.exampleBadge : undefined}
         footer={<Button href="/realisations" variant="secondary">{h.beforeAfter.linkLabel}</Button>}
       />
       <Reviews

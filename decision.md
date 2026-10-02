@@ -22,6 +22,7 @@
 | V10 | 02/10/2026 | **Hébergement : Vercel** | Valide P1 — à faire après la mise sur GitHub |
 | V11 | 02/10/2026 | **E-mails du formulaire : Resend** | Valide P2 — à faire après la mise sur GitHub |
 | V12 | 02/10/2026 | **Mettre le projet sur GitHub d'abord** | Avant Vercel et Resend |
+| V13 | 02/10/2026 | **Un seul dépôt privé `FanevaMF/vitrine`** | Tout le dossier (documents + demo1 + demo2) ; Vercel déploiera chaque démo depuis son sous-dossier (valide P8 pour la partie dépôt) |
 
 ---
 
@@ -60,12 +61,12 @@ Elles découlent de V4 et du cahier des charges. Le porteur du projet peut les c
 
 | # | Sujet | Recommandation de Claude | Alternatives | Bloque |
 |---|---|---|---|---|
-| P1 | Hébergement | Vercel | OVH ; Infomaniak (Suisse) | Phase 8 `demo1` |
-| P2 | Envoi des e-mails du formulaire | Resend | SMTP du client | Phase 4 |
+| P1 | ~~Hébergement~~ | → validée (V10) | | |
+| P2 | ~~Envoi des e-mails~~ | → validée (V11) | | |
 | P3 | Conservation des demandes de devis | Non : envoi par e-mail uniquement en V1 | Base de données | Phase 4 |
 | P4 | Démos indexées ou `noindex` | `noindex` | Indexées | Phase 5 |
 | P5 | Domaine de démo | Sous-domaine du prestataire | Domaine dédié | Phase 8 |
-| P6 | Avant/après des démos | Paires illustratives marquées « exemple » | Une seule photo « après » | Phase 3 |
+| P6 | ~~Avant/après des démos~~ | → validée (V9) | | |
 | P7 | Portrait du « gérant » de `demo1` | Plan serré de dos / mains, ou visuel neutre | Portrait de stock (déconseillé) | Phase 3 |
 | P8 | Mutualisation du code entre démos | Copie manuelle en V1 | Monorepo, dépôt « template » | `demo2` |
 | P9 | Langues | Français seul en V1 | Bilingue dès `demo2` | `demo2` |

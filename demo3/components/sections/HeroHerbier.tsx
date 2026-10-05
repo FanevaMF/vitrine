@@ -77,7 +77,7 @@ export function HeroHerbier({ eyebrow, title, highlight, subtitle, primaryCta, s
               ) : (
                 <TerraceScene label={image.alt} className="absolute inset-0 size-full" />
               )}
-              <PlantSprig className="absolute bottom-3 right-4 h-[62%] [--plant-bloom:var(--accent)] [--plant-leaf:var(--bg)] [--plant-stem:var(--bg)]" />
+              <PlantSprig className="absolute bottom-3 right-4 h-[72%] drop-shadow-[0_2px_6px_rgba(20,48,42,0.35)] [--plant-bloom-light:#E8F9B8] [--plant-bloom:var(--accent)] [--plant-leaf:#F4F7EE] [--plant-stem:#F4F7EE] [--plant-vein:var(--brand-600)]" />
               <div aria-hidden="true" className="strata absolute inset-0 grid grid-rows-4">
                 <i />
                 <i />

@@ -1,14 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 type Props = { text: string; pause: string; play: string; className?: string };
 
 /** Pastille ronde au texte circulaire qui tourne lentement ; bouton pause (WCAG 2.2.2). Masquée si mouvement réduit. */
 export function RotatingBadge({ text, pause, play, className }: Props) {
   const [paused, setPaused] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  /** Le bouton arrête aussi la plante animée de la planche voisine (WCAG 2.2.2 : toute boucle peut être mise en pause). */
+  const toggle = () =>
+    setPaused((p) => {
+      const next = !p;
+      const sheet = ref.current?.closest("figure")?.querySelector(".sheet");
+      if (sheet) sheet.toggleAttribute("data-paused", next);
+      if (sheet && next) sheet.setAttribute("data-paused", "true");
+      return next;
+    });
   return (
-    <div className={`rot-badge on-dark ${className ?? ""}`} data-paused={paused ? "true" : undefined}>
+    <div ref={ref} className={`rot-badge on-dark ${className ?? ""}`} data-paused={paused ? "true" : undefined}>
       <svg aria-hidden="true" focusable="false" viewBox="0 0 120 120" className="size-full">
         <defs>
           <path id="rot-circle" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" />
@@ -19,7 +29,7 @@ export function RotatingBadge({ text, pause, play, className }: Props) {
           <textPath href="#rot-circle" textLength="270" lengthAdjust="spacing">{text.toUpperCase()}</textPath>
         </text>
       </svg>
-      <button type="button" onClick={() => setPaused((p) => !p)} aria-pressed={paused} className="rot-badge-btn">
+      <button type="button" onClick={toggle} aria-pressed={paused} className="rot-badge-btn">
         <span className="sr-only">{paused ? play : pause}</span>
         <span aria-hidden="true">{paused ? "▶" : "❚❚"}</span>
       </button>

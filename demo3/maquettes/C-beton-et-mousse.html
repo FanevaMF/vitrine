@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette C — Béton et mousse · Atelier Molasse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--c:#DCDCD6;--c2:#CBCBC4;--ink:#121412;--moss:#4F6B1F;--mossL:#B4D86A;--muted:#4A4D47;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--c);color:var(--ink);font:17px/1.55 "Space Grotesk",system-ui,sans-serif}
+a{color:inherit}.big{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.84;letter-spacing:-.01em}
+.demo{background:var(--ink);color:var(--mossL);text-align:center;font-size:12px;padding:6px;letter-spacing:.08em;text-transform:uppercase}
+.frame{border:2px solid var(--ink);margin:12px}
+header{display:grid;grid-template-columns:auto 1fr auto;border-bottom:2px solid var(--ink)}
+header>*{padding:16px 22px;display:flex;align-items:center}
+.logo{font-size:1.9rem;border-right:2px solid var(--ink)}
+header nav{gap:30px;justify-content:center;font-weight:500}header nav a{text-decoration:none}header nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.btn{background:var(--ink);color:var(--mossL);text-decoration:none;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:14px;padding:16px 26px;display:inline-flex;gap:10px;position:relative;overflow:hidden;isolation:isolate}
+.btn:before{content:"";position:absolute;inset:0;background:var(--mossL);transform:translateY(101%);transition:transform .35s var(--ease);z-index:-1}
+.btn:hover{color:var(--ink)}.btn:hover:before{transform:none}.btn:focus-visible,a:focus-visible{outline:3px solid var(--moss);outline-offset:3px}
+header .btn{border:0;margin:0;padding:0 28px;align-self:stretch;align-items:center}
+.ticker{border-bottom:2px solid var(--ink);overflow:hidden;white-space:nowrap;background:var(--mossL);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.08em;padding:9px 0;position:relative}
+.ticker div{display:inline-block;animation:tick 40s linear infinite;padding-left:100%}
+.ticker.paused div{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-100%)}}
+.tbtn{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:var(--ink);color:var(--mossL);border:0;width:28px;height:28px;cursor:pointer;font-size:11px}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;border-bottom:2px solid var(--ink)}
+.hero .t{padding:40px 30px 30px;border-right:2px solid var(--ink);position:relative;overflow:hidden}
+.hero h1{font-size:clamp(5rem,17vw,15.5rem)}
+.hero h1 span{display:block;overflow:hidden}.hero h1 span b{display:block;font-weight:900;animation:up 1s var(--ease) both}
+.hero h1 span:nth-child(2) b{animation-delay:.12s;color:var(--moss)}.hero h1 span:nth-child(3) b{animation-delay:.24s}
+@keyframes up{from{transform:translateY(105%)}}
+.hero .sub{display:flex;gap:30px;flex-wrap:wrap;margin-top:26px;align-items:center}.hero .sub p{max-width:28rem;color:var(--muted)}
+.side{display:grid;grid-template-rows:1fr auto}
+.pic{position:relative;border-bottom:2px solid var(--ink);min-height:320px;overflow:hidden;background:linear-gradient(180deg,#B7C5C9 0 38%,#6B8A52 38% 52%,#4F6B1F 52% 70%,#3A4F18 70%)}
+.pic:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 46px,rgba(18,20,18,.5) 46px 50px);transform:translateY(100%);animation:rise 1.4s .3s var(--ease) forwards}
+@keyframes rise{to{transform:none}}
+.pic .lab{position:absolute;left:12px;bottom:12px;background:var(--c);padding:4px 10px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.meters{display:grid;grid-template-columns:1fr 1fr 1fr}
+.meters div{padding:16px 18px;border-right:2px solid var(--ink)}.meters div:last-child{border:0}
+.meters .big{font-size:3rem;display:block;font-variant-numeric:tabular-nums}.meters span.s{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+/* index des réalisations */
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;padding:44px 30px 20px;border-bottom:2px solid var(--ink);gap:20px;flex-wrap:wrap}
+.sechead h2{font-size:clamp(3.4rem,9vw,8rem)}.sechead span{font-weight:500;max-width:22rem;color:var(--muted)}
+.row{display:grid;grid-template-columns:70px 1.6fr 1fr 1fr 60px;align-items:center;border-bottom:2px solid var(--ink);padding:20px 30px;gap:16px;position:relative;text-decoration:none;transition:background .3s,color .3s;overflow:hidden}
+.row .n{font-weight:600;color:var(--moss)}.row .big{font-size:clamp(2rem,4.5vw,4rem)}.row .m{font-variant-numeric:tabular-nums;color:var(--muted)}
+.row .ar{font-size:2rem;transition:transform .4s var(--ease)}
+.row:hover{background:var(--ink);color:var(--c)}.row:hover .m{color:var(--mossL)}.row:hover .ar{transform:translate(6px,-6px);color:var(--mossL)}
+.row .peek{position:absolute;right:140px;top:50%;width:200px;height:120px;transform:translateY(-50%) scale(.6) rotate(-4deg);opacity:0;transition:.4s var(--ease);background:linear-gradient(180deg,#B7C5C9 0 40%,#6B8A52 40% 62%,#4F6B1F 62%);border:2px solid var(--mossL);pointer-events:none}
+.row:hover .peek{opacity:1;transform:translateY(-50%) rotate(-4deg)}
+.tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;border:1.5px solid currentColor;padding:2px 8px;margin-left:10px;vertical-align:middle;font-family:"Space Grotesk"}
+/* méthode */
+.steps{display:grid;grid-template-columns:repeat(4,1fr)}
+.steps div{padding:30px;border-right:2px solid var(--ink);min-height:240px;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s}
+.steps div:hover{background:var(--mossL)}.steps div:last-child{border:0}
+.steps .big{font-size:5.5rem;color:var(--moss)}.steps h3{font-size:1.3rem;margin-bottom:6px}.steps p{color:var(--muted);font-size:15px}
+.final{background:var(--ink);color:var(--c);padding:70px 30px;border-top:2px solid var(--ink)}
+.final h2{font-size:clamp(3.4rem,10vw,9rem);color:var(--mossL);margin-bottom:30px}.final .btn{background:var(--mossL);color:var(--ink)}.final .btn:before{background:#fff}
+.legal{padding:16px 30px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);border-top:2px solid var(--ink)}
+@media(max-width:860px){header{grid-template-columns:1fr auto}header nav{display:none}.hero{grid-template-columns:1fr}.hero .t{border-right:0;border-bottom:2px solid var(--ink)}.row{grid-template-columns:40px 1fr 40px}.row .m{display:none}.row .peek{display:none}.steps{grid-template-columns:1fr 1fr}.steps div:nth-child(2){border-right:0}.steps div{border-bottom:2px solid var(--ink)}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.pic:before{transform:none}.tbtn{display:none}}
+</style></head><body>
+<div class="demo">Site de démonstration — entreprise fictive « Atelier Molasse » · Maquette C</div>
+<div class="frame">
+<header><a class="logo big" href="#">Molasse</a><nav><a href="#">Prestations</a><a href="#">Réalisations</a><a href="#">Méthode</a><a href="#">Zone</a></nav><a class="btn" href="#">Devis →</a></header>
+<div class="ticker" id="tk"><div>Lausanne 372 m — Pully 380 m — Prilly 480 m — Épalinges 720 m — Chalet-à-Gobet 870 m — Lutry 380 m — Morges 380 m — Le Mont 600 m —&nbsp;</div><button class="tbtn" id="tb" aria-label="Mettre en pause le bandeau">❚❚</button></div>
+<div class="hero"><div class="t"><h1 class="big"><span><b>Terre.</b></span><span><b>Pierre.</b></span><span><b>Pente.</b></span></h1>
+<div class="sub"><p>Paysagiste à Lausanne. Pierre sèche, terrasses, plantations indigènes et entretien : un travail construit pour tenir. <em>(Exemple illustratif)</em></p><a class="btn" href="#">Demander un devis →</a></div></div>
+<div class="side"><div class="pic"><span class="lab">Terrasses · exemple</span></div>
+<div class="meters"><div><span class="big">8</span><span class="s">Communes<br>desservies</span></div><div><span class="big">0</span><span class="s">Pesticide<br>par défaut</span></div><div><span class="big">3</span><span class="s">Jours max.<br>pour répondre</span></div></div></div></div>
+
+<div class="sechead"><h2 class="big">Réalisations</h2><span>Quatre projets types, classés par altitude. Tous des exemples illustratifs.</span></div>
+<a class="row" href="#"><span class="n">01</span><span class="big">Jardin en terrasses<i class="tag">Exemple</i></span><span class="m">Chailly · 610 m</span><span class="m">640 m² · 4 sem.</span><span class="ar">↗</span><i class="peek"></i></a>
+<a class="row" href="#"><span class="n">02</span><span class="big">Haie indigène<i class="tag">Exemple</i></span><span class="m">Épalinges · 720 m</span><span class="m">48 ml · 3 j.</span><span class="ar">↗</span><i class="peek"></i></a>
+<a class="row" href="#"><span class="n">03</span><span class="big">Jardin de ville<i class="tag">Exemple</i></span><span class="m">Sous-Gare · 430 m</span><span class="m">85 m² · 1 sem.</span><span class="ar">↗</span><i class="peek"></i></a>
+<a class="row" href="#"><span class="n">04</span><span class="big">Jardin sec, bord du lac<i class="tag">Exemple</i></span><span class="m">Pully · 380 m</span><span class="m">210 m² · 2 sem.</span><span class="ar">↗</span><i class="peek"></i></a>
+
+<div class="sechead"><h2 class="big">Méthode</h2><span>Quatre étapes, un seul interlocuteur du premier rendez-vous au suivi.</span></div>
+<div class="steps"><div><span class="big">01</span><span><h3>Visite</h3><p>Relevé de la pente, du sol et de l'ombre.</p></span></div><div><span class="big">02</span><span><h3>Esquisse</h3><p>Plan, végétaux et devis détaillé.</p></span></div><div><span class="big">03</span><span><h3>Chantier</h3><p>Terrassement, pierre, plantation.</p></span></div><div><span class="big">04</span><span><h3>Suivi</h3><p>Entretien et conseils de la première année.</p></span></div></div>
+<div class="final"><h2 class="big">Votre pente,<br>notre métier.</h2><a class="btn" href="#">Demander un devis →</a></div>
+<div class="legal"><span>Atelier Molasse · Adresse fictive · 1000 Lausanne</span><span>Impressum · Protection des données · IDE fictif</span></div>
+</div>
+<script>tb.onclick=()=>{const p=tk.classList.toggle('paused');tb.textContent=p?'▶':'❚❚'}</script>
+</body></html>

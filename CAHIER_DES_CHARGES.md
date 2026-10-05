@@ -15,7 +15,7 @@ Le dossier `vitrine/` contient les sites. **Chaque sous-dossier (`demo1`, `demo2
 | Dossier | Rôle | Métier / marché | État |
 |---|---|---|---|
 | `demo1` | Site de démonstration n°1 | Plombier à Lyon (France) — « Martin Plomberie » (fictif) | Contenu rédigé (`site.config.ts`), code à créer |
-| `demo2` | Site de démonstration n°2 | À définir **[À DÉCIDER]** (métier et pays différents de `demo1`) | Vide |
+| `demo2` | Site de démonstration n°2 | Restaurant gastronomique à Marseille (France), fictif — validé (V16) ; autre métier mais **même pays** que `demo1` | Plan rédigé (`demo2/PLAN_DEMO2.md`) |
 
 Les démos servent à **prouver la qualité et la reproductibilité** de l'offre auprès de prospects. Elles utilisent des données **fictives** et affichent un bandeau « site de démonstration ».
 
@@ -435,7 +435,7 @@ Pour **le projet global** :
 | **4. SEO** | Metadata, JSON-LD, sitemap/robots, maillage, pages légales | `vitrine-seo` |
 | **5. Tests** | Vitest, Playwright, axe, Lighthouse CI | `vitrine-test` |
 | **6. Images + mise en ligne `demo1`** | Visuels, déploiement | — |
-| **7. `demo2`** | Autre métier + autre pays ; adapter le modèle de contenu ; valider la reproductibilité | tous |
+| **7. `demo2`** | Autre métier (restaurant, V16 ; pays : France) ; adapter le modèle de contenu ; valider la reproductibilité | tous |
 | **8. Offre commerciale** | Tarifs, CGV, brief client, portfolio | Porteur du projet |
 
 ---

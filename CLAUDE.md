@@ -10,6 +10,8 @@ Service de création de **sites vitrines référencés (SEO)** pour des professi
 | [REGLES_DE_DESIGN.md](REGLES_DE_DESIGN.md) | Couleurs, typographie, animations, composants, images |
 | [decision.md](decision.md) | Décisions validées, techniques, en attente |
 | [demo1/PLAN_DEMO1.md](demo1/PLAN_DEMO1.md) | Plan en 9 phases de `demo1` |
+| [demo2/PLAN_DEMO2.md](demo2/PLAN_DEMO2.md) | Plan en 10 phases de `demo2` (restaurant gastronomique à Marseille) |
+| [demo3/PLAN_DEMO3.md](demo3/PLAN_DEMO3.md) | Plan en 10 phases de `demo3` (paysagiste à Lausanne, Suisse) |
 
 En cas de conflit : **decision.md (validées) > règles de design / cahier des charges > ce fichier**.
 
@@ -18,6 +20,7 @@ En cas de conflit : **decision.md (validées) > règles de design / cahier des c
 - **Répondre en français.**
 - **Ne marquer une décision « validée » que si l'utilisateur l'a confirmée.** Les recommandations restent « proposées » dans `decision.md`. Consigner chaque nouvelle décision dans ce fichier.
 - Avant tout téléchargement (photos, polices…), **présenter la liste** (fichier, source, taille) et attendre l'accord.
+- **Ne jamais faire de `git commit` (ni `push`, `merge`, `rebase`, `tag`) sans l'autorisation explicite de l'utilisateur**, donnée pour ce commit précis. Préparer les changements, les montrer, puis attendre son accord.
 - Ne rien envoyer, publier ni déployer sans accord explicite. Aucun secret dans le dépôt (`.env.example` seulement).
 - Ne jamais présenter de données fictives comme réelles (avis, numéros, SIRET, personnes).
 - Quand deux règles s'opposent, l'ordre est : **conversion et lisibilité > accessibilité (WCAG 2.1 AA) > performance (Core Web Vitals) > esthétique et mouvement**.
@@ -30,7 +33,8 @@ vitrine/
   CAHIER_DES_CHARGES.md  REGLES_DE_DESIGN.md  decision.md  CLAUDE.md
   .claude/agents/        # rôles : architecture, design, SEO, test
   demo1/                 # plombier à Lyon (FR) — socle Next.js fait
-  demo2/                 # à définir (vide)
+  demo2/                 # restaurant gastronomique « Le Havre » à Marseille (FR) — phases 1 et 2 faites
+  demo3/                 # paysagiste à Lausanne (CH) — plan seulement
 ```
 
 `demo1/AGENTS.md` et `demo1/CLAUDE.md` viennent de Next.js : lire `node_modules/next/dist/docs` avant de coder dans un site Next.
@@ -51,6 +55,7 @@ Next.js (App Router, SSG), React, TypeScript strict, Tailwind, zod, `next/font`,
 ## Design (résumé de `REGLES_DE_DESIGN.md`)
 
 - Rendu premium type Webflow/Framer, mobile d'abord, tendances actuelles (grands titres, bento, cartes douces, beaucoup d'espace).
+- **Une palette propre à chaque site** (V23), réglée dans `theme` ; l'allure (angles, ombres, titres, boutons, hero) dans `theme.style` et `pages.home.hero.variant`.
 - **Un seul accent**, réservé aux actions ; contrastes **validés par calcul** (≥ 4,5:1 texte). Accent plomberie : `#C2410C` (le `#EA580C` initial échoue AA).
 - **Animations** : jetons communs, seulement `transform` et `opacity`, CSS d'abord, `Reveal` / `CountUp` maison, `prefers-reduced-motion` obligatoire, contenu visible sans JS, le LCP n'attend jamais une animation.
 - Deux polices maximum, un seul jeu d'icônes.
@@ -87,7 +92,8 @@ Build, lint, `tsc` et tests verts ; Lighthouse mobile Perf ≥ 90 / A11y ≥ 95 
 ## État actuel
 
 - `demo1` : phases 1 (socle) et 2 (design et animations) terminées ; 6 photos Unsplash intégrées ; corrections de sécurité du formulaire faites (jeton signé, plafond de taille, limite de débit, noindex). **Restent** : images manquantes (gérant, carte, avant/après, og-image, favicon), envoi d'e-mail réel, SEO complet, en-têtes de sécurité, tests, déploiement.
-- `demo2` : vide ; métier et pays à décider (proposition : électricien à Genève).
+- `demo2` : « Le Havre », restaurant gastronomique à Marseille (V16–V26). **Faits** : socle, modèle générique (accueil par `pages.home.sections`, carte avec allergènes, horaires et réservation en simulation via `lib/booking.ts` et `/api/reservation`), identité visuelle concept A « Maison éditoriale » (`theme.style`), motion design éditorial (`theme.style.motion`), 8 photos Unsplash. **Restent** : relecture du contenu, SEO (titles trop longs), sécurité, tests Vitest, déploiement. Journal : `demo2/JOURNAL_DUPLICATION.md`. En attente : P8, P9, P16 (report dans `demo1`), P17.
+- `demo3` : paysagiste à Lausanne, Suisse (V32, V33). **Fait** : plan `demo3/PLAN_DEMO3.md`. **Nom** : « Atelier Molasse » (V34). **Maquettes** A/B/C dans `demo3/maquettes/` (V35). **Design validé** : concept A + hero animé et « planches » de B (V36). **Trilingue FR/EN/DE** (V37) : architecture dans `demo3/ARCHITECTURE_I18N.md` ; `app/[lang]`, `i18n/`, contenu par langue. **Fait (05/10)** : socle copié, restaurant retiré, i18n + formats suisses, accueil, prestations (6 × 3 langues), contact, légal ; build vert. **Accueil refait selon V36 (05/10)** : pilule flottante, hero planche d'herbier, planches, saisons, réalisations, pied à courbes de niveau (illustrations SVG, pas encore de photos). **Pages faites (05/10)** : prestations (6), réalisations (4), calendrier, zone, atelier, devis (photos, simulation), contact, légal — 67 pages statiques en 3 langues. **Photos (05/10, V38)** : 12 photos Unsplash intégrées (hero Lavaux, 6 prestations, 4 projets, atelier), WebP ≤ 150 Ko, crédits dans `demo3/public/images/CREDITS.md` ; saisons = illustrations. **Phase 3 et SEO (05/10, T49–T52)** : en-tête corrigé, fil d'Ariane en pastille, détail des 6 prestations, FAQ de 8 questions, 6 règles locales sourcées, `npm run seo` 60/60. **Restent** : relecture EN/DE par un natif, relecture juridique des règles et pages légales (C2), Lighthouse, envoi d'e-mail réel, en-têtes de sécurité, tests, déploiement, validation de P20 (téléphone fictif).
 - Décisions en attente : voir `decision.md` § 3 (P1 à P12).
 
 Tenir cette section et `decision.md` à jour après chaque étape.

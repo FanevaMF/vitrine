@@ -1,6 +1,6 @@
 # Journal des décisions
 
-> Mis à jour le 2 octobre 2026.
+> Mis à jour le 5 octobre 2026.
 > **Règle :** une décision n'est marquée « Validée » que si le porteur du projet l'a confirmée. Les recommandations de Claude restent « Proposée » tant qu'elles ne sont pas validées.
 > Statuts : ✅ Validée · 🟡 Proposée (en attente) · ❌ Rejetée · 🔁 Remplacée
 
@@ -24,6 +24,33 @@
 | V12 | 02/10/2026 | **Mettre le projet sur GitHub d'abord** | Avant Vercel et Resend |
 | V13 | 02/10/2026 | **Un seul dépôt privé `FanevaMF/vitrine`** | Tout le dossier (documents + demo1 + demo2) ; Vercel déploiera chaque démo depuis son sous-dossier. Ne tranche pas P8 (partage du code entre démos), qui reste en attente |
 | V14 | 02/10/2026 | **Portrait du gérant de `demo1` avec un visage** | Photo Unsplash `63TPRKUxhmA` (Divaris Shirichena), présentée comme le gérant fictif ; bandeau démo + mentions « fictif » ; à ne jamais réutiliser sur un site client (valide P7) |
+| V15 | 02/10/2026 | **Plan détaillé de `demo2`** | Fichier `demo2/PLAN_DEMO2.md` (version proposée) ; ne valide ni P8, ni P9, ni P10 |
+| V16 | 02/10/2026 | **`demo2` = restaurant gastronomique à Marseille (France)** | Valide P10 (remplace la proposition « électricien à Genève »). Même pays que `demo1` : la Suisse et la Belgique sont reportées à une démo suivante. Téléphone dans la plage ARCEP `04 65 71 xx xx` |
+| V17 | 02/10/2026 | 🔁 **Noms fictifs de `demo2` : restaurant « Posidonie »** (remplacé par V21), **chef « Camille Ferrand »** | Choix délégué à Claude par le porteur du projet ; recherche web du 02/10/2026 : aucun restaurant « Posidonie » à Marseille ni chef « Camille Ferrand » trouvé (un hôtel « Posidonia » existe à Nice). Valide P13, modifiable |
+| V18 | 02/10/2026 | **Réservation de `demo2` : formulaire maison en mode simulation** | Valide P15 |
+| V19 | 02/10/2026 | **Démarrer `demo2` tout de suite**, sans attendre la fin de `demo1` | Les corrections ultérieures de `demo1` seront reportées à la main (voir `demo2/JOURNAL_DUPLICATION.md`) |
+| V20 | 02/10/2026 | **Portrait du chef de `demo2` : photo Unsplash** | Choix de la photo (avec ou sans visage) à valider sur la liste présentée ; P14 reste ouverte sur ce point |
+| V21 | 02/10/2026 | **Nom du restaurant de `demo2` : « Le Havre »** | Choisi par le porteur du projet ; remplace « Posidonie » (V17). Recherche web du 02/10/2026 : aucun restaurant « Le Havre » à Marseille. Point d'attention SEO : homonyme de la ville du Havre (Normandie) → toujours associer le nom à « Marseille » dans les titles, le JSON-LD et les textes |
+| V22 | 02/10/2026 | **Portrait du chef de `demo2` : mains qui dressent une assiette, sans visage** | Unsplash `-eKZLpj7U0E` (Jason Leung) → `demo2/public/images/chef.jpg` ; valide P14 |
+| V23 | 02/10/2026 | **Une palette propre à chaque site** | Demandé par le porteur du projet : aucune démo ne reprend les couleurs d'une autre ; consigné dans `REGLES_DE_DESIGN.md` § 10 |
+| V24 | 02/10/2026 | **`demo2` : design « luxe et classe », inspiré des sites de grandes tables** | Demandé par le porteur du projet ; la direction précise (P18) reste à valider |
+| V25 | 02/10/2026 | **`demo2` : concept A « Maison éditoriale »** | Choisi parmi 3 maquettes (A éditorial, B nuit étoilée, C Riviera) : ivoire et encre, logo centré entre les liens, nom géant sur la photo, sections numérotées I, II, III, blocs séparés par des filets, pied de page éditorial. Remplace la direction « nuit et laiton » (P18), jugée trop proche de `demo1` |
+| V26 | 02/10/2026 | **Photos de `demo2` : 7 photos Unsplash validées** | Hero (assiette et vin), salle, poisson, dressage, dessert, vin (noir et blanc), Vallon des Auffes ; détail dans `demo2/public/images/CREDITS.md` |
+| V27 | 02/10/2026 | **Hero de `demo2` : concept C « L'horizon qui se referme »** | Choisi parmi 3 maquettes animées (A arche, B assiette en orbite, C horizon) : photo plein écran qui se resserre en tableau au défilement, lettres de « LE HAVRE » qui montent une à une. Photo du hero : l'assiette et le verre de vin (choix du porteur du projet) ; le Vallon des Auffes reste dans la galerie. Bandeau animé placé juste au-dessus de la table tournante (« II — La carte ») |
+| V28 | 02/10/2026 | **Table tournante dans « II — La carte » (`demo2`)** | D'après le croquis du porteur du projet : table ronde vue du dessus, 4 assiettes sur le bord, rotation infinie (60 s par tour), titre fixe au centre. Améliorée : assiettes posées à cheval sur le bord de la nappe (orbite 0,46, taille 0,34 du diamètre) avec marli fin (4,5 %), filet intérieur et ombre portée, table jusqu'à 42 rem, texte gravé sur la nappe (`menusSection.ringText`), zoom du plat au survol |
+| V29 | 02/10/2026 | **Photo du poisson remplacée** | Choix C du porteur du projet : pavé de saumon, fenouil et agrumes (liuyun wu, Unsplash `dhxtgSdwgyo`) → `galerie/saumon.jpg`, utilisée dans la galerie et sur la table tournante ; ancienne photo (Jessica Hearn) supprimée |
+| V30 | 02/10/2026 | **Table tournante en hero de la page « La carte »** | Demande du porteur du projet : même table (assiettes et texte gravé de l'accueil), « La carte du moment » (h1) et sur-titre au centre, introduction dessous ; remplace l'en-tête de page centré |
+| V31 | 05/10/2026 | **Nouvelle photo du hero de l'accueil** | Choix du porteur du projet : filet de poisson et coquillages au bouillon safrané, assiette blanche entre couteau et fourchette, verres de vin blanc (Sebastian Coman, Unsplash `dUqX2Eq-2jk`) → `hero-bouillon.jpg`. Ancienne photo du hero (`hero-assiette.jpg`, Aurelia Redenica) **supprimée du projet** à la demande du porteur du projet ; remplacée sur la table tournante par `chef.jpg` |
+| V32 | 05/10/2026 | **`demo3` = paysagiste à Lausanne (Suisse)** | Option A choisie par le porteur du projet parmi trois propositions (B : architecte d'intérieur à Bruxelles, C : ostéopathe à Genève). Première démo suisse : CHF, `fr-CH`, IDE, Impressum, nLPD |
+| V33 | 05/10/2026 | **Plan détaillé de `demo3`** | Fichier `demo3/PLAN_DEMO3.md` (version proposée) ; demande d'un design « complètement différent » de `demo1` et `demo2`, original, tendance et adapté au métier et à la ville. Ne valide ni D3-1 à D3-7, ni P8, ni P9 |
+| V34 | 05/10/2026 | **Nom fictif de `demo3` : « Atelier Molasse »** | Choix délégué à Claude par le porteur du projet (« improviser vous-même ») ; la molasse est la roche de Lausanne. Recherche web du 05/10/2026 : aucune entreprise de paysage « Atelier Molasse » ou « Molasse Paysage » trouvée à Lausanne (recherche non exhaustive : **vérifier Zefix avant tout usage réel**). Écartés : « Strates » (strates.ch et Atelier Strates, France). Modifiable |
+| V35 | 05/10/2026 | **`demo3` : 3 maquettes animées validées, code copié de `demo2`** | Maquettes A « Courbes de niveau », B « Herbier », C « Béton et mousse » (`demo3/maquettes/`). Demande du porteur du projet : **design, sections et structure entièrement nouveaux**, différents de `demo1` et `demo2` ; on copie `demo2` pour le socle seulement, puis on reprend le formulaire de devis avec photos de `demo1`. Le choix du concept (P19) reste à faire |
+| V36 | 05/10/2026 | **`demo3` : concept A « Courbes de niveau » + deux emprunts à B « Herbier »** | Choix du porteur du projet : (1) **hero animé de B** (planche d'herbier posée avec ruban adhésif, plante qui se dessine, feuilles qui apparaissent, étiquette avec nom latin) ; (2) **section « Les planches de l'atelier »** de B (prestations en spécimens scotchés avec nom latin) à la place du bento de A. Le reste suit A (palette sapin / brume / lime, Bricolage Grotesque + Instrument Sans, pilule flottante, courbes de niveau, saisons, réalisations, pied de page carte). Valide P19 ; le bleu Léman et la police Fraunces de B ne sont **pas** repris (un seul accent) |
+| V37 | 05/10/2026 | **`demo3` : site en français, anglais et allemand** | Demandé par le porteur du projet (« pour la Suisse, ajouter l'option de langue FR, anglais et allemand ») ; Claude choisit l'architecture (T34 à T40). Valide P9 pour `demo3` ; l'italien n'est pas prévu mais l'architecture l'accepte |
+| V38 | 05/10/2026 | **Photos de `demo3` : 12 photos Unsplash validées** | Liste présentée avant téléchargement et validée par le porteur du projet : hero (vignes en terrasses de Lavaux, Oksana Bürki), 6 prestations, 4 projets, page de l'atelier. Aucune photo « Unsplash+ ». Aucune n'est un chantier de l'entreprise fictive : lieux réels (Lavaux, Guatemala, Bretagne, Prague…) consignés dans `demo3/public/images/CREDITS.md` ; les saisons restent des illustrations dessinées |
+| V39 | 05/10/2026 | **4 photos de saisons (Unsplash) validées** | Printemps (Justin Dyer), été (NEXTERA), automne (Wendi Wells), hiver (Elena Saburova) ; WebP carrés ≤ 150 Ko, crédits dans `CREDITS.md`. Le sélecteur de saisons affiche la photo (fondu en `opacity`), la scène dessinée reste en repli. Corrigé au passage : les photos des projets avaient une hauteur nulle (conflit `relative` / `absolute`) |
+| V40 | 05/10/2026 | **Logo, page « L'atelier », nouvelles photos** | Logo maison (arche sapin + terrasses lime + soleil) dans l'en-tête, le pied de page et les icônes ; page atelier réécrite (+ « Pour qui nous travaillons ») ; photo de l'atelier remplacée (floue) et 4 photos de saisons remplacées par des scènes de travail (semis, arrosage, feuilles, taille d'hiver), choisies par le porteur du projet sur planche |
+| V41 | 05/10/2026 | **Logo « Feuille-terrasses »** | Choisi parmi 3 propositions (feuille-terrasses, monogramme M, courbes de niveau) : feuille sapin, trois terrasses lime et soleil ; remplace l'arche de V40 partout (en-tête, pied de page, icônes) |
 
 ---
 
@@ -53,6 +80,39 @@ Elles découlent de V4 et du cahier des charges. Le porteur du projet peut les c
 | T17 | 02/10/2026 | Démo non indexée : `robots.txt` **autorise** le crawl (sauf `/api/`) ; le `noindex` passe par la balise meta **et** l'en-tête `X-Robots-Tag` (remplace le `Disallow: /` de T7) | Un robot bloqué par `robots.txt` ne lit pas le `noindex` et peut indexer l'URL quand même |
 | T18 | 02/10/2026 | Anti-robots du formulaire : jeton HMAC signé par le serveur (`/api/devis/token`), valable 24 h, délai minimal 3 s ; variable **`QUOTE_FORM_SECRET` obligatoire en production** | L'horodatage fourni par le navigateur pouvait être omis ou falsifié |
 | T19 | 02/10/2026 | `/api/devis` : corps lu avec plafond réel (5 Mo + 100 Ko) même sans `Content-Length` ; IP lue dans `x-real-ip` puis dernière entrée de `X-Forwarded-For` ; éviction des IP les plus anciennes au lieu de tout vider | Corrections de la relecture de code (saturation mémoire, contournement de la limite de débit) |
+| T20 | 02/10/2026 | `demo2` : accueil composé depuis `pages.home.sections` (liste ordonnée) ; retirer une clé masque la section | Base des sections optionnelles (P16), sans dupliquer la page |
+| T21 | 02/10/2026 | `demo2` : règles de réservation (`booking`) en fonctions pures dans `lib/booking.ts` : fuseau `Europe/Paris`, services et créneaux, jours d'ouverture, congés, 8 personnes max, 60 jours max, 2 h de délai minimal | Une seule source pour l'affichage des horaires, le formulaire, l'API et le JSON-LD |
+| T22 | 02/10/2026 | `demo2` : `/api/reservation` avec les protections de `/api/devis` (jeton signé, honeypot, 3 s, limite de débit, corps ≤ 20 Ko) ; `settings.formMode = "simulation"` ; mode `"email"` renvoie 503 tant que Resend n'est pas branché | Cadre de V18 ; testé par requêtes directes le 02/10/2026 |
+| T23 | 02/10/2026 | Protections de formulaire extraites dans `lib/apiGuard.ts` ; jeton et secret renommés `/api/form-token` et `FORM_SECRET` | Réutilisables par tout formulaire ; à reporter dans `demo1` |
+| T24 | 02/10/2026 | `demo2` : allergies en champ libre facultatif, couvertes par une case de consentement explicite (donnée de santé possible, art. 9 RGPD) ; conservation proposée : 3 mois, allergies supprimées le lendemain du repas | Minimisation des données — **à faire valider** (C2) |
+| T25 | 02/10/2026 | `demo2` : JSON-LD `Restaurant` (horaires par service, `acceptsReservations`, `hasMenu`) et `Menu` / `MenuSection` / `MenuItem` ; aucun `Review` | SEO restaurant ; cadre de T15 |
+| T26 | 02/10/2026 | 🔁 `demo2` : palette et polices de `demo1` gardées provisoirement | Remplacée par T27 |
+| T27 | 02/10/2026 | `theme.style` (rayons, ombres, décor, titres, libellés, boutons, logo) exposé en variables CSS et attributs de `<html>` ; utilitaires `font-display`, `eyebrow`, `btn-type` ; hero `immersive` ; barre mobile avec bouton mis en avant configurable | Changer l'allure d'un site par la config, sans toucher aux composants (principe n° 5) |
+| T28 | 02/10/2026 | Styles de base de `globals.css` placés dans `@layer base` | Hors couche, la couleur des titres écrasait `text-white` : titres invisibles sur fond foncé (constaté dans `demo2`, très probable dans `demo1`) |
+| T29 | 02/10/2026 | `theme.style` complété : `header` (classic / centered), `footer` (columns / editorial), `cards` (box / rule), `pageIntro` (band / centered) ; hero `editorial` ; sur-titres numérotés automatiquement (`pages.home.kickers`) ; palette ivoire `#F6F2EA` / encre `#161513`, contrastes ≥ 5,6:1 | Mise en œuvre de V25 sans dupliquer les composants |
+| T30 | 02/10/2026 | `demo2` : motion design « éditorial » (`theme.style.motion`) — zoom lent et parallaxe du hero, titres qui montent derrière un masque, photos dévoilées en rideau puis zoom au survol, bandeau défilant (`pages.home.marquee`), boutons à remplissage glissant, grand nom du pied de page qui se lève. Seulement `transform`/`opacity`, coupé si `prefers-reduced-motion`, parallaxe en CSS natif (`animation-timeline`) sans JS ; LCP = photo du hero, non retardée | Demande du porteur du projet (« pas d'animation ni de motion design ») ; cadre de V5 et T13 |
+| T31 | 02/10/2026 | Hero `horizon` : scène collante, rétrécissement (`scale`) et fondus (`opacity`) pilotés par le défilement en CSS natif (`animation-timeline: scroll(root)`), aucun JS ; sans prise en charge ou avec mouvement réduit : photo plein écran fixe et texte clair, sans zone de défilement. Texte clair en haut sur mobile (bandeau démo), en bas sur ordinateur | Mise en œuvre de V27 dans le cadre de T13 / T30 |
+| T32 | 02/10/2026 | Composant `RotatingTable` (transform seul ; chaque assiette suit sa propre orbite `plate-orbit` en restant droite — la contre-rotation entre deux éléments se décalait dans le temps ; pause au survol) ; bouton `MotionToggle` sur toute boucle infinie (table et bandeau) | WCAG 2.2.2 (« Pause, arrêt, masquage ») : une animation de plus de 5 s doit pouvoir être arrêtée ; masqué si mouvement réduit ou sans JS |
+| T33 | 05/10/2026 | Police Jost chargée en **variable** (sans liste de graisses) dans `lib/fonts.ts` | Le build Turbopack échouait le 05/10/2026 (« next/font/google queries have exactly one entry ») avec les graisses 400/500 ; un seul fichier variable couvre 100–900, vérifié dans le navigateur. À surveiller dans `demo1` (Inter, Montserrat) |
+| T34 | 05/10/2026 | `demo3` : **une langue = un préfixe d'adresse** (`/fr`, `/en`, `/de`), dossier `app/[lang]`, langue lue avec `next/root-params` ; français par défaut | Une URL par langue (indexable, `hreflang`), recommandation de la documentation Next.js 16 ; aucune bibliothèque i18n ajoutée |
+| T35 | 05/10/2026 | `demo3` : **données neutres dans `site.config.ts`, tout le texte dans `i18n/content/<langue>.ts`** ; `Content = typeof fr`, `en.ts` et `de.ts` typés `Content` | Une traduction manquante ou en trop fait échouer la compilation ; une donnée n'est écrite qu'une fois |
+| T36 | 05/10/2026 | `demo3` : **adresses traduites** (`/de/leistungen`) : table `slugs` dans `i18n/routes.ts`, réécritures et redirections générées dans `next.config.ts`, slugs d'éléments dans le contenu | SEO dans la langue de la recherche ; pas de doublon (l'adresse interne redirige en 308) |
+| T37 | 05/10/2026 | `demo3` : **aucun cookie de langue** ; `proxy.ts` choisit la langue d'après `Accept-Language` seulement sur « / » ; sélecteur = simples liens | Cohérent avec « aucun cookie non essentiel » ; l'URL fait foi |
+| T38 | 05/10/2026 | `demo3` : sélecteur de langue client (`usePathname`) alimenté par une table `lib/languageSwitch.ts` | Il vit dans le layout, qui ignore la page affichée ; renvoie la page équivalente, sinon l'accueil |
+| T39 | 05/10/2026 | `demo3` : formats suisses — CHF « CHF 1'200.– » dans toutes les langues, mention TVA traduite (`TVA incl.` / `inkl. MWST` / `incl. VAT`), IDE au lieu du SIRET, Impressum et nLPD, orthographe suisse allemande (sans ß, « Offerte ») | Usage suisse ; les libellés de TVA viennent du contenu |
+| T40 | 05/10/2026 | `demo3` : bouton « Appeler » = lien vers `#telephone` de la page contact (explication « numéro fictif ») tant que `business.phoneIsFictional` | Applique P20 sans fenêtre modale ; sur un site client, le lien devient `tel:` |
+| T41 | 05/10/2026 | `demo3` : bouton principal = lime avec **contour** de la couleur de marque ; contour de focus en `brand-600` (plus en `accent`) | Le lime n'a que 1,12:1 sur fond clair (WCAG 1.4.11) |
+| T42 | 05/10/2026 | `demo3` : **accueil refait selon V36** — en-tête en pilule flottante (`theme.style.header = "floating"`), hero `HeroHerbier` (planche scotchée qui se pose, bandes qui dévoilent la scène par terrasses, plante qui se dessine, étiquette au nom latin, pastille rotative avec pause), bandeau de preuves, « planches de l'atelier » (`ServiceCards`), sélecteur de saisons (WAI-ARIA tabs), réalisations en défilement `scroll-snap`, pied de page à courbes de niveau | Mise en œuvre de V36. Illustrations SVG (`components/scene/`) en attendant les photos ; une photo `public/images/hero.jpg` remplace automatiquement la scène du hero |
+| T43 | 05/10/2026 | Plante du hero : tiges animées en `scaleY` (et non `stroke-dashoffset`), feuilles en `scale` + `opacity` ; bandes du hero glissant chacune jusqu'au bas du cadre (`--k`) ; tout coupé en mouvement réduit | Respect de « seulement transform et opacity » (T13) ; une première version laissait trois bandes visibles (bug repéré à l'écran) |
+| T44 | 05/10/2026 | Barre mobile et boutons : lime + texte de marque + contour (jamais de texte blanc sur le lime) | Le blanc sur lime est quasi illisible (~1,1:1) ; bug repéré sur la barre mobile |
+| T45 | 05/10/2026 | `demo3` : pages réalisations (liste + 4 fiches), calendrier du jardin, zone d'intervention, atelier, devis — **chaque page dans les 3 langues**, slugs traduits (`/de/referenzen/einheimische-hecke`), `hreflang`, sitemap (60 URL) | Phase 2 du plan ; les réalisations sont des exemples illustratifs (aucune adresse, aucun client réel) |
+| T46 | 05/10/2026 | Devis : validation zod **partagée client/serveur** dont les erreurs sont des **codes** traduits par chaque langue ; `/api/quote` indépendante de la langue (jeton signé, honeypot, délai 3 s, limite de débit, corps plafonné) ; photos réduites dans le navigateur (≤ 1600 px, JPEG) puis plafonnées à 5 photos / 4 Mo au total, type vérifié sur la signature du fichier ; mode simulation (P11) | Vercel limite une requête à 4,5 Mo ; le type MIME annoncé par le client ne prouve rien. **Envoi réel (Resend) non branché : 503 tant que `formMode = "email"`** |
+| T47 | 05/10/2026 | En-tête flottant : menu complet à partir de 1280 px seulement, numéro de téléphone à partir de 1536 px ; 4 liens (la zone d'intervention reste dans le pied de page) | En allemand les libellés sont plus longs : la pilule débordait de 270 px à 1280 px (mesuré). Le téléphone reste dans le menu mobile, le pied de page et la page contact |
+| T48 | 05/10/2026 | Photos : originaux 2000 px téléchargés puis convertis avec `sharp` en WebP **≤ 150 Ko** (qualité 58–76, largeur 800–1600 px selon le détail) ; `alt` écrits en français, anglais et allemand dans le contenu (`imageAlt`) ; chaque photo garde un visuel de repli (`MediaFrame` / scène SVG) si le fichier manque | Contrainte de poids du cahier des charges ; accessibilité ; jamais d'image cassée |
+| T49 | 05/10/2026 | En-tête flottant : téléphone en **icône ronde** (numéro en infobulle et pour les lecteurs d'écran), pilule élargie à 1280 px dès 1536 px de large | Débordement signalé par le porteur du projet (capture). Place restante mesurée : 19 px au plus juste (allemand, 1280 px) |
+| T50 | 05/10/2026 | **Fil d'Ariane en pastille** (accueil avec icône, séparateurs en chevron, page courante en pastille sapin / lime) ; le JSON-LD `BreadcrumbList` n'est plus émis qu'une fois (il était doublé sur les pages intérieures) | Demande du porteur du projet (style à changer) ; correction SEO trouvée au passage |
+| T51 | 05/10/2026 | **Contenu de la phase 3** en FR/EN/DE : détail des 6 prestations (introduction, « ce que nous faisons », « bon à savoir », FAQ propre avec JSON-LD `FAQPage`, liens vers les autres prestations), FAQ générale passée à 8 questions, **6 règles locales sourcées** (laurier-cerise, abattage à Lausanne, nidification, herbicides, Lavaux, subventions lausannoises) affichées sur les prestations concernées et sur le calendrier, avec lien officiel et date de consultation | Sources dans `site.config.ts` (`ruleSources`). Formulations prudentes : la page de la Ville de Lausanne sur l'abattage n'a pas pu être lue directement (accès refusé) et la page des subventions n'a été vue que par son titre — **à relire avant toute mise en ligne réelle** (C2) |
+| T52 | 05/10/2026 | SEO : title et description propres à chaque prestation et projet ; script `npm run seo` (titles 50–60, descriptions 140–160, 3 langues) → **60/60 conformes** | Exigence du cahier des charges ; contrôle reproductible |
 
 > T12 et T13 sont appliqués (phase 2). T14 est appliqué pour 6 photos. T15 reste à vérifier en phase 5 (SEO).
 
@@ -70,10 +130,18 @@ Elles découlent de V4 et du cahier des charges. Le porteur du projet peut les c
 | P6 | ~~Avant/après des démos~~ | → validée (V9) | | |
 | P7 | ~~Portrait du « gérant »~~ | → validée (V14) | | |
 | P8 | Mutualisation du code entre démos | Copie manuelle en V1 | Monorepo, dépôt « template » | `demo2` |
-| P9 | Langues | Français seul en V1 | Bilingue dès `demo2` | `demo2` |
-| P10 | **Métier et pays de `demo2`** | Électricien à Genève (Suisse romande) | Belgique ; autre métier | `demo2` |
+| P9 | Langues | Français seul en V1 | Bilingue dès `demo2` | `demo2` (**`demo3` : FR + EN + DE, voir V37**) |
+| P10 | ~~Métier et pays de `demo2`~~ | → validée (V16) : restaurant gastronomique à Marseille | | |
 | P11 | Mode du formulaire en démo | Simulation (aucun e-mail envoyé) | Envoi réel vers une boîte de test | Phase 4 |
 | P12 | Nom commercial de l'offre et tarifs | À définir | — | Offre commerciale |
+| P13 | ~~Nom fictif du restaurant et du chef~~ | → validée (V17) | | |
+| P14 | ~~Portrait du chef (`demo2`)~~ | → validée (V22) | | |
+| P15 | ~~Réservation (`demo2`)~~ | → validée (V18) | | |
+| P16 | Sections optionnelles dans `site.config.ts` | Rendre le modèle de contenu modulaire (carte, réservation, galerie…) et reporter dans `demo1` | Modèle propre à chaque démo | `demo2` phase 2 |
+| P18 | ~~Direction visuelle de `demo2`~~ → remplacée par V25 | « Nuit et laiton » : vert nuit `#14211C`, ivoire `#FAF7F1`, laiton `#7A5A2E` (boutons) / champagne `#D9BF8C` (sur fond sombre) ; Cormorant Garamond + Jost ; angles droits, sans ombre | Bleu nuit et or ; noir et blanc éditorial ; bordeaux | `demo2` phase 4 |
+| P17 | Vin et alcool (loi Évin) | Accords mets-vins sobres + message sanitaire, à faire valider | Aucune mention d'alcool | `demo2` phase 3 |
+| P19 | ~~Direction visuelle de `demo3`~~ → validée (V36) | Concept « Courbes de niveau » : vert sapin `#14302A`, brume `#EEF1E9`, accent lime `#C9F26B` (contour sapin sur fond clair) ; Bricolage Grotesque + Instrument Sans ; arches, bento, hero « Strates » | « Herbier », « Béton et mousse » (maquettes à présenter) | `demo3` phase 4 |
+| P20 | Téléphone fictif suisse (`demo3`) | Numéro trop court d'un chiffre, marqué « fictif », `tel:` remplacé en démo par une fenêtre « Numéro fictif » | Numéro complet masqué (`021 XXX XX XX`) | `demo3` phase 3 |
 
 ---
 
@@ -81,7 +149,7 @@ Elles découlent de V4 et du cahier des charges. Le porteur du projet peut les c
 
 | # | Point | Raison |
 |---|---|---|
-| C1 | Plages de numéros fictifs **suisse** et **belge** | Marquées « à vérifier » dans le cahier des charges ; ne pas les utiliser avant confirmation |
+| C1 | Plages de numéros fictifs **suisse** et **belge** | **Suisse (recherche du 05/10/2026)** : l'OFCOM ne réserve aucune plage aux fictions ; il recommande des numéros trop courts d'un chiffre ou plus, avec un indicatif inutilisé (voir P20). **Belgique** : reste à vérifier |
 | C2 | Mentions légales et politiques de confidentialité par pays | Bases à faire valider par un juriste ; pas de conseil juridique |
 | C3 | Conditions des licences Unsplash / Pexels au moment du téléchargement | Les licences peuvent évoluer ; noter la version consultée dans `CREDITS.md` |
 
@@ -93,4 +161,27 @@ Elles découlent de V4 et du cahier des charges. Le porteur du projet peut les c
 |---|---|
 | 02/10/2026 | Création : V1–V8, T1–T16, P1–P12, C1–C3 |
 | 02/10/2026 | Ajout de V14 (portrait avec visage) |
+| 02/10/2026 | Ajout de V15 (plan de `demo2`) |
+| 02/10/2026 | Ajout de V16 (restaurant gastronomique à Marseille, valide P10) et de P13–P17 |
+| 02/10/2026 | Ajout de V17–V20 (noms, réservation, démarrage, portrait Unsplash) |
+| 02/10/2026 | Ajout de V21 (nom « Le Havre », remplace « Posidonie ») |
+| 02/10/2026 | Ajout de V22 (portrait du chef sans visage, valide P14) |
+| 02/10/2026 | Ajout de T20–T26 (phase 2 de `demo2`) |
+| 02/10/2026 | Ajout de V23, V24, T27, T28, P18 (identité visuelle de `demo2`) |
+| 02/10/2026 | Ajout de V25 et T29 (concept A pour `demo2`) ; P18 remplacée |
+| 02/10/2026 | Ajout de V26 (photos de `demo2`) |
+| 02/10/2026 | Ajout de T30 (motion design éditorial de `demo2`) |
+| 02/10/2026 | Ajout de V27 et T31 (hero « horizon ») |
+| 02/10/2026 | Ajout de V28 et T32 (table tournante, bouton pause) |
+| 02/10/2026 | Ajout de V29 (photo du saumon) |
+| 02/10/2026 | Ajout de V30 (table tournante en hero de « La carte ») |
+| 05/10/2026 | Ajout de V31 (photo du hero de l'accueil) et T33 (police Jost variable) |
+| 05/10/2026 | Ajout de T49–T52 (en-tête, fil d'Ariane, contenu de la phase 3, SEO) |
+| 05/10/2026 | Ajout de V38 et T48 (photos de `demo3`) |
+| 05/10/2026 | Ajout de T45–T47 (pages intérieures et devis de `demo3`) |
+| 05/10/2026 | Ajout de T42–T44 (accueil de `demo3` selon V36) |
+| 05/10/2026 | Ajout de V37 et T34–T41 (trilingue, architecture i18n, formats suisses) |
+| 05/10/2026 | Ajout de V36 (concept A + hero et planches de B, valide P19) |
+| 05/10/2026 | Ajout de V34, V35 (nom « Atelier Molasse », maquettes de `demo3`) |
+| 05/10/2026 | Ajout de V32, V33 (`demo3` paysagiste à Lausanne et son plan), P19, P20 ; C1 complété pour la Suisse |
 | 02/10/2026 | Ajout de T17–T19 (corrections de la relecture de code) ; T7 remplacée par T17 |

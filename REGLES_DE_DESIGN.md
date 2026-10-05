@@ -264,6 +264,12 @@ Les règles ci-dessus sont **communes**, mais deux sites ne doivent pas se resse
 
 Le code reste identique ; seuls `theme` et les images changent.
 
+**Règle validée (V23) : chaque site a sa propre palette**, jamais reprise d'un autre site. Le style se règle dans `theme.style` (angles, ombres, décor, graisse et casse des titres, libellés, boutons, logo) et la variante du hero dans `pages.home.hero.variant` (`split` ou `immersive`).
+
+**Adapter le style au métier.** Un artisan d'urgence (`demo1`) : contrastes francs, boutons d'appel pleins, chiffres clés. Une table gastronomique (`demo2`) : codes des grandes maisons relevés sur leurs sites (Le Petit Nice Passedat, Mirazur, Ducasse, octobre 2026) — hero plein écran, titres serif, petits libellés en capitales espacées, angles droits, aucune ombre, palette retenue, beaucoup de blanc.
+
+**Changer la palette ne suffit pas (retour du 02/10/2026)** : deux sites doivent aussi différer par la **structure** — en-tête (`theme.style.header`), pied de page (`footer`), cartes ou filets (`cards`), en-têtes de page (`pageIntro`) et hero (`pages.home.hero.variant`). Présenter des maquettes de concepts avant de coder une identité.
+
 ---
 
 ## 11. Application au projet

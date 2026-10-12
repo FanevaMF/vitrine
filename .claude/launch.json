@@ -28,6 +28,20 @@
         "3003"
       ],
       "port": 3003
+    },
+    {
+      "name": "demo4",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "demo4",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "3004"
+      ],
+      "port": 3004
     }
   ]
 }

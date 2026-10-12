@@ -1,6 +1,6 @@
 # Journal des décisions
 
-> Mis à jour le 5 octobre 2026.
+> Mis à jour le 12 octobre 2026.
 > **Règle :** une décision n'est marquée « Validée » que si le porteur du projet l'a confirmée. Les recommandations de Claude restent « Proposée » tant qu'elles ne sont pas validées.
 > Statuts : ✅ Validée · 🟡 Proposée (en attente) · ❌ Rejetée · 🔁 Remplacée
 
@@ -51,6 +51,11 @@
 | V39 | 05/10/2026 | **4 photos de saisons (Unsplash) validées** | Printemps (Justin Dyer), été (NEXTERA), automne (Wendi Wells), hiver (Elena Saburova) ; WebP carrés ≤ 150 Ko, crédits dans `CREDITS.md`. Le sélecteur de saisons affiche la photo (fondu en `opacity`), la scène dessinée reste en repli. Corrigé au passage : les photos des projets avaient une hauteur nulle (conflit `relative` / `absolute`) |
 | V40 | 05/10/2026 | **Logo, page « L'atelier », nouvelles photos** | Logo maison (arche sapin + terrasses lime + soleil) dans l'en-tête, le pied de page et les icônes ; page atelier réécrite (+ « Pour qui nous travaillons ») ; photo de l'atelier remplacée (floue) et 4 photos de saisons remplacées par des scènes de travail (semis, arrosage, feuilles, taille d'hiver), choisies par le porteur du projet sur planche |
 | V41 | 05/10/2026 | **Logo « Feuille-terrasses »** | Choisi parmi 3 propositions (feuille-terrasses, monogramme M, courbes de niveau) : feuille sapin, trois terrasses lime et soleil ; remplace l'arche de V40 partout (en-tête, pied de page, icônes) |
+| V42 | 12/10/2026 | **`demo4` = cabinet dentaire à Bruxelles (Belgique)** | Option A proposée par Claude et acceptée par le porteur du projet (« créer un plan et un design adapté à cela ») ; alternatives écartées : architecte d'intérieur à Gand/Anvers, serrurier à Liège. Première démo belge et premier site de santé |
+| V43 | 12/10/2026 | **Plan détaillé et maquettes de `demo4`** | Demandés par le porteur du projet (« plan et design adapté, original ») : `demo4/PLAN_DEMO4.md` (version proposée) et 3 maquettes animées dans `demo4/maquettes/` (A « Ligne claire », B « Sgraffite », C « Respire »). Ne valide ni D4-1 à D4-9, ni P21 à P23 |
+| V44 | 12/10/2026 | **`demo4` : concept C « Respire », avec plus de motion design, de visuels et de photos** | Choix du porteur du projet (« j'opte pour C, ajouter des motion design, plus de visuel et plus d'images ») ; valide P21 (Claude recommandait A). Lait `#F5F3FB`, nuit `#1E2340`, accent prune `#6A3FB5` ; Outfit + Atkinson Hyperlegible. Maquette C refaite en page d'accueil complète (cercle qui respire, bandeau, galerie en parallaxe, première visite en récit au défilement, soins en photos, exercice de respiration guidé, accès) : détail dans `demo4/PLAN_DEMO4.md` § 4.5 |
+| V45 | 12/10/2026 | **Photos de `demo4` validées et implémentation lancée** | « C'est bon, faire l'implémentation » : valide P24 (les 13 photos de `demo4/maquettes/planche-photos.html`). Implémentation du concept C à partir du socle de `demo3` (D4-4). Le nom « Émail » (P23) et les langues FR/NL/EN (P22) sont utilisés comme proposés, modifiables dans `site.config.ts` et `i18n/` |
+| V46 | 12/10/2026 | **Hero de `demo4` : molaire animée au lieu du ciel qui respire** | Demande du porteur du projet (« plus descriptif du dentaire, toujours animé », puis « enlever la brosse à dents ») : molaire qui flotte, bulles qui montent, éclats qui scintillent, ondes et cartes flottantes conservées ; « Inspirez / Expirez » retirés du hero (l'exercice de respiration reste plus bas) |
 
 ---
 
@@ -142,6 +147,10 @@ Elles découlent de V4 et du cahier des charges. Le porteur du projet peut les c
 | P17 | Vin et alcool (loi Évin) | Accords mets-vins sobres + message sanitaire, à faire valider | Aucune mention d'alcool | `demo2` phase 3 |
 | P19 | ~~Direction visuelle de `demo3`~~ → validée (V36) | Concept « Courbes de niveau » : vert sapin `#14302A`, brume `#EEF1E9`, accent lime `#C9F26B` (contour sapin sur fond clair) ; Bricolage Grotesque + Instrument Sans ; arches, bento, hero « Strates » | « Herbier », « Béton et mousse » (maquettes à présenter) | `demo3` phase 4 |
 | P20 | Téléphone fictif suisse (`demo3`) | Numéro trop court d'un chiffre, marqué « fictif », `tel:` remplacé en démo par une fenêtre « Numéro fictif » | Numéro complet masqué (`021 XXX XX XX`) | `demo3` phase 3 |
+| P21 | ~~Direction visuelle de `demo4`~~ → validée (V44) : concept C « Respire » | | | |
+| P22 | Langues de `demo4` | FR (défaut) + NL + EN, architecture de `demo3` (`de` → `nl`) | FR + NL seulement | `demo4` phase 1 |
+| P23 | Nom fictif de `demo4` | « Émail », à Etterbeek. Recherche web du 12/10/2026 : aucun cabinet de ce nom trouvé à Bruxelles (non exhaustive : vérifier BCE et INAMI). « Lambermont » écarté (boulevard de Schaerbeek) | Autre nom | `demo4` phase 3 |
+| P24 | ~~Photos de `demo4`~~ → validée (V45) | | | |
 
 ---
 
@@ -149,8 +158,9 @@ Elles découlent de V4 et du cahier des charges. Le porteur du projet peut les c
 
 | # | Point | Raison |
 |---|---|---|
-| C1 | Plages de numéros fictifs **suisse** et **belge** | **Suisse (recherche du 05/10/2026)** : l'OFCOM ne réserve aucune plage aux fictions ; il recommande des numéros trop courts d'un chiffre ou plus, avec un indicatif inutilisé (voir P20). **Belgique** : reste à vérifier |
+| C1 | Plages de numéros fictifs **suisse** et **belge** | **Suisse (recherche du 05/10/2026)** : l'OFCOM ne réserve aucune plage aux fictions ; il recommande des numéros trop courts d'un chiffre ou plus, avec un indicatif inutilisé (voir P20). **Belgique (recherche du 12/10/2026)** : aucune plage fictive trouvée sur le site de l'IBPT/BIPT (recherche non exhaustive) ; proposé : même solution que la Suisse (D4-5 de `demo4/PLAN_DEMO4.md`) |
 | C2 | Mentions légales et politiques de confidentialité par pays | Bases à faire valider par un juriste ; pas de conseil juridique |
+| C4 | Publicité des soins de santé en Belgique (`demo4`) | Cadre résumé dans `demo4/PLAN_DEMO4.md` § 1.2 (loi du 15/04/1958, arrêt CJUE C-339/15, art. 127 § 2 de la loi du 14/07/1994) ; **statut actuel de la loi de 1958 non établi** : à vérifier par un juriste avant tout usage réel |
 | C3 | Conditions des licences Unsplash / Pexels au moment du téléchargement | Les licences peuvent évoluer ; noter la version consultée dans `CREDITS.md` |
 
 ---
@@ -159,6 +169,10 @@ Elles découlent de V4 et du cahier des charges. Le porteur du projet peut les c
 
 | Date | Changement |
 |---|---|
+| 12/10/2026 | Ajout de V46 (hero dentaire de `demo4`) |
+| 12/10/2026 | Ajout de V45 (photos validées, implémentation) |
+| 12/10/2026 | Ajout de V44 (concept C enrichi, valide P21) et P24 (photos) |
+| 12/10/2026 | Ajout de V42, V43 (`demo4` cabinet dentaire à Bruxelles, plan et maquettes), P21–P23, C4 ; C1 complété pour la Belgique |
 | 02/10/2026 | Création : V1–V8, T1–T16, P1–P12, C1–C3 |
 | 02/10/2026 | Ajout de V14 (portrait avec visage) |
 | 02/10/2026 | Ajout de V15 (plan de `demo2`) |

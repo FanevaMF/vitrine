@@ -12,6 +12,7 @@ Service de création de **sites vitrines référencés (SEO)** pour des professi
 | [demo1/PLAN_DEMO1.md](demo1/PLAN_DEMO1.md) | Plan en 9 phases de `demo1` |
 | [demo2/PLAN_DEMO2.md](demo2/PLAN_DEMO2.md) | Plan en 10 phases de `demo2` (restaurant gastronomique à Marseille) |
 | [demo3/PLAN_DEMO3.md](demo3/PLAN_DEMO3.md) | Plan en 10 phases de `demo3` (paysagiste à Lausanne, Suisse) |
+| [demo4/PLAN_DEMO4.md](demo4/PLAN_DEMO4.md) | Plan en 10 phases de `demo4` (cabinet dentaire à Bruxelles, Belgique) |
 
 En cas de conflit : **decision.md (validées) > règles de design / cahier des charges > ce fichier**.
 
@@ -34,7 +35,8 @@ vitrine/
   .claude/agents/        # rôles : architecture, design, SEO, test
   demo1/                 # plombier à Lyon (FR) — socle Next.js fait
   demo2/                 # restaurant gastronomique « Le Havre » à Marseille (FR) — phases 1 et 2 faites
-  demo3/                 # paysagiste à Lausanne (CH) — plan seulement
+  demo3/                 # paysagiste à Lausanne (CH), trilingue FR/EN/DE
+  demo4/                 # cabinet dentaire à Bruxelles (BE), trilingue FR/NL/EN
 ```
 
 `demo1/AGENTS.md` et `demo1/CLAUDE.md` viennent de Next.js : lire `node_modules/next/dist/docs` avant de coder dans un site Next.
@@ -94,6 +96,7 @@ Build, lint, `tsc` et tests verts ; Lighthouse mobile Perf ≥ 90 / A11y ≥ 95 
 - `demo1` : phases 1 (socle) et 2 (design et animations) terminées ; 6 photos Unsplash intégrées ; corrections de sécurité du formulaire faites (jeton signé, plafond de taille, limite de débit, noindex). **Restent** : images manquantes (gérant, carte, avant/après, og-image, favicon), envoi d'e-mail réel, SEO complet, en-têtes de sécurité, tests, déploiement.
 - `demo2` : « Le Havre », restaurant gastronomique à Marseille (V16–V26). **Faits** : socle, modèle générique (accueil par `pages.home.sections`, carte avec allergènes, horaires et réservation en simulation via `lib/booking.ts` et `/api/reservation`), identité visuelle concept A « Maison éditoriale » (`theme.style`), motion design éditorial (`theme.style.motion`), 8 photos Unsplash. **Restent** : relecture du contenu, SEO (titles trop longs), sécurité, tests Vitest, déploiement. Journal : `demo2/JOURNAL_DUPLICATION.md`. En attente : P8, P9, P16 (report dans `demo1`), P17.
 - `demo3` : paysagiste à Lausanne, Suisse (V32, V33). **Fait** : plan `demo3/PLAN_DEMO3.md`. **Nom** : « Atelier Molasse » (V34). **Maquettes** A/B/C dans `demo3/maquettes/` (V35). **Design validé** : concept A + hero animé et « planches » de B (V36). **Trilingue FR/EN/DE** (V37) : architecture dans `demo3/ARCHITECTURE_I18N.md` ; `app/[lang]`, `i18n/`, contenu par langue. **Fait (05/10)** : socle copié, restaurant retiré, i18n + formats suisses, accueil, prestations (6 × 3 langues), contact, légal ; build vert. **Accueil refait selon V36 (05/10)** : pilule flottante, hero planche d'herbier, planches, saisons, réalisations, pied à courbes de niveau (illustrations SVG, pas encore de photos). **Pages faites (05/10)** : prestations (6), réalisations (4), calendrier, zone, atelier, devis (photos, simulation), contact, légal — 67 pages statiques en 3 langues. **Photos (05/10, V38)** : 12 photos Unsplash intégrées (hero Lavaux, 6 prestations, 4 projets, atelier), WebP ≤ 150 Ko, crédits dans `demo3/public/images/CREDITS.md` ; saisons = illustrations. **Phase 3 et SEO (05/10, T49–T52)** : en-tête corrigé, fil d'Ariane en pastille, détail des 6 prestations, FAQ de 8 questions, 6 règles locales sourcées, `npm run seo` 60/60. **Restent** : relecture EN/DE par un natif, relecture juridique des règles et pages légales (C2), Lighthouse, envoi d'e-mail réel, en-têtes de sécurité, tests, déploiement, validation de P20 (téléphone fictif).
-- Décisions en attente : voir `decision.md` § 3 (P1 à P12).
+- `demo4` : « Émail », cabinet dentaire à Etterbeek, Bruxelles (V42–V46). **Fait (12/10)** : plan, maquettes, concept C « Respire » implémenté (FR/NL/EN, 13 photos Unsplash, hero molaire animée, première visite en récit au défilement, exercice de respiration, rendez-vous en simulation via `lib/booking.ts` et `/api/appointment`) ; lint, tsc, `npm run seo` 45/45 et build verts ; axe sans violation sauf le bouton de pause flottant qui peut recouvrir des liens du pied de page. **Point clé** : publicité des soins de santé encadrée en Belgique (information objective, C4). **Restent** : relecture NL/EN native, relecture juridique, vérification du numéro de garde, Lighthouse, tests, en-têtes de sécurité, déploiement. Journal : `demo4/JOURNAL_DUPLICATION.md`.
+- Décisions en attente : voir `decision.md` § 3 (P1 à P24).
 
 Tenir cette section et `decision.md` à jour après chaque étape.

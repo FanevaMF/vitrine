@@ -1,6 +1,6 @@
 # Journal des décisions
 
-> Mis à jour le 12 octobre 2026.
+> Mis à jour le 13 octobre 2026.
 > **Règle :** une décision n'est marquée « Validée » que si le porteur du projet l'a confirmée. Les recommandations de Claude restent « Proposée » tant qu'elles ne sont pas validées.
 > Statuts : ✅ Validée · 🟡 Proposée (en attente) · ❌ Rejetée · 🔁 Remplacée
 
@@ -11,7 +11,7 @@
 | # | Date | Décision | Détail |
 |---|---|---|---|
 | V1 | 02/10/2026 | **Objectif du projet** | Créer des sites vitrines **référencés (SEO)** et proposer un service de création de sites web à des professionnels en **France, Suisse et Belgique** |
-| V2 | 02/10/2026 | **Un dossier = un site** | `demo1`, `demo2`… sont chacun un site vitrine complet et autonome |
+| V2 | 02/10/2026 | 🔁 **Un dossier = un site** (remplacée par V47) | `demo1`, `demo2`… sont chacun un site vitrine complet et autonome |
 | V3 | 02/10/2026 | **Cahier des charges en `.md`** | Fichier `CAHIER_DES_CHARGES.md`, détaillé |
 | V4 | 02/10/2026 | **Lancement de la phase 1 sur `demo1`** | Socle Next.js, sans attendre les décisions ouvertes |
 | V5 | 02/10/2026 | **Règles de design** | Rendu de type « site premium sur CMS visuel » (Webflow/Framer), **animations et motion design**, **choix de couleurs réfléchi**, **suivre les tendances** → `REGLES_DE_DESIGN.md` |
@@ -56,6 +56,7 @@
 | V44 | 12/10/2026 | **`demo4` : concept C « Respire », avec plus de motion design, de visuels et de photos** | Choix du porteur du projet (« j'opte pour C, ajouter des motion design, plus de visuel et plus d'images ») ; valide P21 (Claude recommandait A). Lait `#F5F3FB`, nuit `#1E2340`, accent prune `#6A3FB5` ; Outfit + Atkinson Hyperlegible. Maquette C refaite en page d'accueil complète (cercle qui respire, bandeau, galerie en parallaxe, première visite en récit au défilement, soins en photos, exercice de respiration guidé, accès) : détail dans `demo4/PLAN_DEMO4.md` § 4.5 |
 | V45 | 12/10/2026 | **Photos de `demo4` validées et implémentation lancée** | « C'est bon, faire l'implémentation » : valide P24 (les 13 photos de `demo4/maquettes/planche-photos.html`). Implémentation du concept C à partir du socle de `demo3` (D4-4). Le nom « Émail » (P23) et les langues FR/NL/EN (P22) sont utilisés comme proposés, modifiables dans `site.config.ts` et `i18n/` |
 | V46 | 12/10/2026 | **Hero de `demo4` : molaire animée au lieu du ciel qui respire** | Demande du porteur du projet (« plus descriptif du dentaire, toujours animé », puis « enlever la brosse à dents ») : molaire qui flotte, bulles qui montent, éclats qui scintillent, ondes et cartes flottantes conservées ; « Inspirez / Expirez » retirés du hero (l'exercice de respiration reste plus bas) |
+| V47 | 13/10/2026 | **Un seul projet : site de l'offre, catalogue et démos** | Demande du porteur du projet : regrouper les 4 sites de démonstration dans **un seul projet** ; objectif : proposer un service de création de sites web à des professionnels **en Europe** (élargit V1, qui visait la France, la Suisse et la Belgique) et présenter **un catalogue de sites de démonstration ou de références**. Remplace V2, tranche P8 (code mutualisé) ; le déploiement « chaque démo depuis son sous-dossier » de V13 est à revoir. Restent à valider : l'architecture (Claude recommande une application Next.js avec un layout racine par site ; prototype du 13/10/2026 concluant), les adresses, les langues du site de l'offre et l'ordre de migration. Mise en œuvre : `PROMPT_REFONTE.md` |
 
 ---
 
@@ -118,6 +119,21 @@ Elles découlent de V4 et du cahier des charges. Le porteur du projet peut les c
 | T50 | 05/10/2026 | **Fil d'Ariane en pastille** (accueil avec icône, séparateurs en chevron, page courante en pastille sapin / lime) ; le JSON-LD `BreadcrumbList` n'est plus émis qu'une fois (il était doublé sur les pages intérieures) | Demande du porteur du projet (style à changer) ; correction SEO trouvée au passage |
 | T51 | 05/10/2026 | **Contenu de la phase 3** en FR/EN/DE : détail des 6 prestations (introduction, « ce que nous faisons », « bon à savoir », FAQ propre avec JSON-LD `FAQPage`, liens vers les autres prestations), FAQ générale passée à 8 questions, **6 règles locales sourcées** (laurier-cerise, abattage à Lausanne, nidification, herbicides, Lavaux, subventions lausannoises) affichées sur les prestations concernées et sur le calendrier, avec lien officiel et date de consultation | Sources dans `site.config.ts` (`ruleSources`). Formulations prudentes : la page de la Ville de Lausanne sur l'abattage n'a pas pu être lue directement (accès refusé) et la page des subventions n'a été vue que par son titre — **à relire avant toute mise en ligne réelle** (C2) |
 | T52 | 05/10/2026 | SEO : title et description propres à chaque prestation et projet ; script `npm run seo` (titles 50–60, descriptions 140–160, 3 langues) → **60/60 conformes** | Exigence du cahier des charges ; contrôle reproductible |
+| T53 | 13/10/2026 | **Architecture du projet unique (option A)** : une seule application Next.js à la racine ; chaque site a son groupe de routes et son propre layout racine (`app/(<slug>)/demo/<slug>/…`, site de l'offre dans `app/(agence)/`) | Mise en œuvre de V47 sur la demande « implémente de suite ». Prototype puis build réel : CSS et polices isolés par site, toutes les pages statiques, `next/root-params` sous `demo/<slug>/[lang]`. Option B (monorepo) écartée tant que rien ne l'impose. **À confirmer** |
+| T54 | 13/10/2026 | Registre unique `sites/registry.ts` (slug, préfixe, type démo / client, statut, indexation, langues) lu par `next.config.ts`, `proxy.ts` et le catalogue ; préfixe de chaque site dans `sites/<slug>/base.ts` (`SITE_BASE`) | Une seule déclaration par site (défaut D3 du journal de `demo4`) ; `next.config.ts` impose des imports relatifs |
+| T55 | 13/10/2026 | Migration **à l'identique** (copie privée du code de chaque démo), puis factorisation famille par famille ; contrôle `npm run parity` : HTML de chaque page et CSS chargé comparés aux anciennes démos | **125/125 pages identiques** (après normalisation du préfixe, du domaine et des fichiers hachés) ; aucune dépendance (Playwright reste à valider) |
+| T56 | 13/10/2026 | CSS isolé par site : `sites/<slug>/site.css` avec `@import "tailwindcss" source(none)` et `@source` du site, de son groupe de routes et de `core/` | Les 4 `globals.css` définissaient les mêmes classes et `@keyframes` avec des contenus différents |
+| T57 | 13/10/2026 | Images sous `public/demo/<slug>/images/`, API sous `/demo/<slug>/api/…`, un seul `FORM_SECRET` (`demo1` abandonne `QUOTE_FORM_SECRET`) ; `/demo` redirige vers `/exemples` | Tout ce qui appartient à une démo vit sous son préfixe (le `noindex` couvre aussi ses images) |
+| T58 | 13/10/2026 | Origine des URL absolues : `PLATFORM_URL` (espace réservé `https://www.votredomaine.fr`, remplacé par `NEXT_PUBLIC_SITE_URL`) ; canonical des démos = `<domaine>/demo/<slug>/…` ; `url` du JSON-LD de l'entreprise = accueil de la démo | Les démos vivent désormais sur le domaine du site de l'offre (P5) |
+| T59 | 13/10/2026 | Site de l'offre : palette graphite / cobalt propre (contrastes calculés, de 5,66 à 17,28) et **polices système** en attendant les maquettes ; `noindex` (`agency.indexable = false`) ; formulaire de contact en simulation | V23 ; aucune police téléchargée sans accord ; pas d'indexation avant l'identité légale réelle |
+| T60 | 13/10/2026 | Bandeau des démos : « Vous voulez le même ? » mène à la fiche de la démo dans le catalogue (avant : un e-mail) | Seul changement visible apporté aux démos ; écart déclaré dans le contrôle de parité |
+| T61 | 13/10/2026 | `core/` amorcé avec les fichiers strictement identiques : `lib/utils`, `Container`, `JsonLd` (4 sites), `lib/apiGuard`, `lib/formToken` (3 sites) | Parité intacte après le déplacement ; les fichiers divergents restent à fusionner (phase 4) |
+| T62 | 13/10/2026 | Captures du catalogue générées par Chrome headless (protocole DevTools, mouvement réduit) et converties en WebP par `sharp` : `npm run captures` | Aucune image téléchargée ; 8 captures de 34 à 54 Ko |
+| T63 | 13/10/2026 | `npm run seo` commun à tous les sites, sur le HTML généré (title 50–60, description 140–160, un `h1`, canonical, titles uniques) | Site de l'offre 11/11, Lausanne 60/60, Bruxelles 45/45 ; `demo1` 1/12 et `demo2` 3/8 (écarts antérieurs, non corrigés : contenu) |
+| T64 | 13/10/2026 | 404 des démos par attrape-tout `[...rest]` + `not-found.tsx` du site | Avec plusieurs layouts racines, Next rend ces 404 en coquille puis par JavaScript (statut et titre corrects) ; c'était déjà le cas de `demo3`/`demo4`, pas de `demo1`/`demo2`. **À reprendre** |
+| T65 | 13/10/2026 | Images de partage servies par une route stable `share-image` (par site, et par langue pour les sites multilingues) ; `proxy.ts` laisse passer tout fichier | Dans un groupe de routes, Next suffixe `opengraph-image` ; les images des démos multilingues étaient redirigées (R17, R18) |
+| T66 | 13/10/2026 | Contrôle `npm run check:assets` : ressources et liens internes de toutes les pages, sur serveur lancé | La parité HTML ne voit pas un fichier non servi (R19) ; 621/621 ressources, 140/140 liens |
+| T67 | 13/10/2026 | Bouton « Retour à Vitrine » (traduit : Back to, Zurück zu, Terug naar) dans le bandeau de chaque démo, vers l'accueil du site de l'offre (`/`, donc `http://localhost:3000/` en local) ; composant `core/components/BackToPlatform`, libellés dans `sites/registry.ts` (`platformHome`), nom tiré de la config du site de l'offre | Demande du porteur du projet ; adresse relative pour rester valable une fois en ligne. Sur mobile, le bandeau gagne une ligne |
 
 > T12 et T13 sont appliqués (phase 2). T14 est appliqué pour 6 photos. T15 reste à vérifier en phase 5 (SEO).
 
@@ -134,7 +150,7 @@ Elles découlent de V4 et du cahier des charges. Le porteur du projet peut les c
 | P5 | Domaine de démo | Sous-domaine du prestataire | Domaine dédié | Phase 8 |
 | P6 | ~~Avant/après des démos~~ | → validée (V9) | | |
 | P7 | ~~Portrait du « gérant »~~ | → validée (V14) | | |
-| P8 | Mutualisation du code entre démos | Copie manuelle en V1 | Monorepo, dépôt « template » | `demo2` |
+| P8 | ~~Mutualisation du code entre démos~~ | → tranchée par V47 (un seul projet, code commun ; architecture à valider) | | |
 | P9 | Langues | Français seul en V1 | Bilingue dès `demo2` | `demo2` (**`demo3` : FR + EN + DE, voir V37**) |
 | P10 | ~~Métier et pays de `demo2`~~ | → validée (V16) : restaurant gastronomique à Marseille | | |
 | P11 | Mode du formulaire en démo | Simulation (aucun e-mail envoyé) | Envoi réel vers une boîte de test | Phase 4 |
@@ -151,6 +167,13 @@ Elles découlent de V4 et du cahier des charges. Le porteur du projet peut les c
 | P22 | Langues de `demo4` | FR (défaut) + NL + EN, architecture de `demo3` (`de` → `nl`) | FR + NL seulement | `demo4` phase 1 |
 | P23 | Nom fictif de `demo4` | « Émail », à Etterbeek. Recherche web du 12/10/2026 : aucun cabinet de ce nom trouvé à Bruxelles (non exhaustive : vérifier BCE et INAMI). « Lambermont » écarté (boulevard de Schaerbeek) | Autre nom | `demo4` phase 3 |
 | P24 | ~~Photos de `demo4`~~ → validée (V45) | | | |
+| P25 | Adresses du site de l'offre et des démos | Catalogue `/exemples`, fiche `/exemples/<slug>`, démo `/demo/<slug>/…` ; slugs métier-ville (`plombier-lyon`, `restaurant-marseille`, `paysagiste-lausanne`, `dentiste-bruxelles`) — en place | `/demos` ; sous-domaines par démo | Mise en ligne |
+| P26 | Identité de l'offre | Nom (provisoire : « Vitrine »), domaine, e-mail et identité légale réelle (pays d'établissement, forme, numéro d'entreprise, adresse) à fournir ; les pages légales affichent « à compléter » | — | Mise en ligne (avec P5, P12) |
+| P27 | Langues du site de l'offre | Français seul pour commencer, moteur i18n des démos prêt pour DE / NL / EN ; trancher le préfixe de la langue par défaut avant la mise en ligne | FR + EN tout de suite | Mise en ligne |
+| P28 | Direction artistique du site de l'offre | Présenter 3 maquettes animées ; la version actuelle (graphite, cobalt, polices système) est une première proposition | Garder la version actuelle | Phase 5 |
+| P29 | Suppression des dossiers `demo1` … `demo4` | Après validation de la parité par le porteur du projet ; plans, journaux et maquettes déplacés dans `sites/<slug>/docs/` | Les garder un temps | Phase 7 |
+| P30 | Dépendances de test | Installer Playwright (+ Chromium), `@axe-core/playwright`, Vitest et Lighthouse CI (liste et tailles à présenter avant) | Tests manuels seulement | Phase 6 |
+| P31 | Déploiement | Un seul projet Vercel à la racine du dépôt (remplace « chaque démo depuis son sous-dossier » de V13) | Un projet par site | Mise en ligne |
 
 ---
 
@@ -169,6 +192,8 @@ Elles découlent de V4 et du cahier des charges. Le porteur du projet peut les c
 
 | Date | Changement |
 |---|---|
+| 13/10/2026 | Ajout de V47 (un seul projet : site de l'offre, catalogue et démos) ; V2 remplacée, P8 tranchée |
+| 13/10/2026 | Ajout de T53–T64 (mise en œuvre du projet unique) et P25–P31 ; puis T65–T66 (images des démos multilingues, contrôle des ressources) et T67 (bouton de retour) |
 | 12/10/2026 | Ajout de V46 (hero dentaire de `demo4`) |
 | 12/10/2026 | Ajout de V45 (photos validées, implémentation) |
 | 12/10/2026 | Ajout de V44 (concept C enrichi, valide P21) et P24 (photos) |

@@ -1,0 +1,296 @@
+@import "tailwindcss" source(none);
+
+/* CSS propre à ce site, chargé par son seul layout racine : aucune classe ne fuit vers un autre site. */
+@source "./";
+@source "../../app/(plombier-lyon)";
+@source "../../core";
+
+/*
+ * Les variables de couleur (--brand, --accent, --bg-alt…) sont injectées par app/layout.tsx
+ * depuis theme.colors (site.config.ts). Aucune couleur n'est écrite en dur ici.
+ */
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-600: var(--brand-600);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-dark: var(--accent-on-dark);
+  --color-accent-soft: var(--accent-soft);
+  --color-page: var(--bg);
+  --color-surface: var(--surface);
+  --color-alt: var(--bg-alt);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--border);
+  --color-danger: var(--danger);
+  --color-on-dark-muted: var(--on-dark-muted);
+
+  --font-heading: var(--font-heading-loaded), system-ui, sans-serif;
+  --font-sans: var(--font-body-loaded), system-ui, sans-serif;
+
+  /* Échelle typographique fluide (mobile -> bureau) */
+  --text-hero: clamp(2.25rem, 1.35rem + 3.9vw, 4.25rem);
+  --text-hero--line-height: 1.08;
+  --text-h1: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --text-h1--line-height: 1.12;
+  --text-h2: clamp(1.75rem, 1.3rem + 1.9vw, 2.75rem);
+  --text-h2--line-height: 1.15;
+  --text-h3: clamp(1.25rem, 1.12rem + 0.55vw, 1.5rem);
+  --text-h3--line-height: 1.25;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+
+  --shadow-soft: 0 1px 2px color-mix(in srgb, var(--brand) 6%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--brand) 16%, transparent);
+  --shadow-lift: 0 2px 4px color-mix(in srgb, var(--brand) 8%, transparent), 0 20px 40px -16px color-mix(in srgb, var(--brand) 28%, transparent);
+}
+
+:root {
+  /* Jetons de mouvement (REGLES_DE_DESIGN § 4.2) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 600ms;
+  --dur-count: 1200ms;
+  --dur-page: 200ms;
+  --stagger: 70ms;
+  --reveal-distance: 24px;
+  --header-h: 5rem;
+  --header-h-small: 3.75rem;
+  --mobile-bar-h: 4rem;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 1024px) {
+  body {
+    font-size: 1.125rem;
+  }
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  color: var(--brand);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* Focus visible indépendant de toute animation */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--accent-on-dark);
+}
+
+/* ───────────── Révélation au scroll (visible par défaut, caché seulement si JS actif) ───────────── */
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-distance), 0);
+    transition:
+      opacity var(--dur-slow) var(--ease-out),
+      transform var(--dur-slow) var(--ease-out);
+    transition-delay: calc(var(--stagger) * var(--reveal-index, 0));
+  }
+
+  .reveal[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Ligne de progression des étapes : se « dessine » à la révélation */
+  .line-grow {
+    transform: scale3d(0, 1, 1);
+    transform-origin: left center;
+    transition: transform var(--dur-slow) var(--ease-out);
+    transition-delay: calc(var(--stagger) * (var(--reveal-index, 0) + 2));
+  }
+
+  .reveal[data-visible="true"] .line-grow {
+    transform: none;
+  }
+}
+
+/* Avec reduced-motion : au plus un fondu court, sans déplacement */
+@media (scripting: enabled) and (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 0;
+    transition: opacity var(--dur-fast) linear;
+  }
+
+  .reveal[data-visible="true"] {
+    opacity: 1;
+  }
+}
+
+/* ───────────── Entrée en cascade du hero (CSS seul, sans JS) ───────────── */
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: hero-in var(--dur-slow) var(--ease-out) both;
+    animation-delay: calc(var(--stagger) * var(--i, 0));
+  }
+}
+
+/* Pulsation douce de l'icône d'appel : 2 cycles puis arrêt */
+@keyframes ring-soft {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  25% {
+    transform: rotate(-12deg);
+  }
+
+  75% {
+    transform: rotate(12deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .call-pulse {
+    animation: ring-soft var(--dur-slow) var(--ease-in-out) 2;
+    animation-delay: var(--dur-slow);
+  }
+}
+
+/* Indication « Glissez » : disparaît à la première interaction */
+.drag-hint {
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+/* ───────────── FAQ : ouverture animée du <details> natif ───────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+
+    details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size var(--dur-base) var(--ease-in-out),
+        content-visibility var(--dur-base) allow-discrete;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
+/* ───────────── Menu mobile : panneau coulissant ───────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.drawer {
+    transform: translate3d(100%, 0, 0);
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      overlay var(--dur-base) allow-discrete,
+      display var(--dur-base) allow-discrete;
+  }
+
+  dialog.drawer[open] {
+    transform: none;
+  }
+
+  dialog.drawer::backdrop {
+    opacity: 0;
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      overlay var(--dur-base) allow-discrete,
+      display var(--dur-base) allow-discrete;
+  }
+
+  dialog.drawer[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog.drawer[open] {
+      transform: translate3d(100%, 0, 0);
+    }
+
+    dialog.drawer[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+/* Éléments dépendants de JS masqués si les scripts sont désactivés */
+@media (scripting: none) {
+  .js-only {
+    display: none !important;
+  }
+}
+
+/* Transition de page discrète (API View Transitions si disponible) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--dur-page);
+  }
+}
+
+/* ───────────── Mouvement réduit : global ───────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

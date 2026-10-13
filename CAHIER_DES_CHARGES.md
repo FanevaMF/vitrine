@@ -10,7 +10,7 @@
 ### 1.1 Contexte
 Proposer un **service de création de sites web vitrines** à des professionnels (artisans, indépendants, TPE/PME de services locaux) établis en **France, en Suisse et en Belgique**.
 
-Le dossier `vitrine/` contient les sites. **Chaque sous-dossier (`demo1`, `demo2`, …) est un site vitrine complet et autonome** : un projet Next.js indépendant, avec son propre contenu, sa propre identité visuelle et son propre déploiement.
+Le dossier `vitrine/` est **un seul projet Next.js** (V47, 13/10/2026) : le **site de l'offre** avec son **catalogue** de démos, et chaque **site de démonstration** sous son préfixe `/demo/<slug>`, avec son propre contenu, sa propre identité visuelle et son propre layout racine (polices et CSS isolés). Avant V47, chaque sous-dossier `demoN` était un projet autonome ; ces dossiers restent comme références jusqu'à leur suppression (P29). Détail : `docs/refonte/PLAN_REFONTE.md`.
 
 | Dossier | Rôle | Métier / marché | État |
 |---|---|---|---|
@@ -91,6 +91,8 @@ Chaque site est conçu pour **un pays principal**. Le pays est un **paramètre d
 
 ## 4. Architecture d'un site (chaque dossier `demoN`)
 
+> **Depuis V47** : l'arborescence ci-dessous décrit l'organisation d'un site, désormais répartie entre `sites/<slug>/` (config, composants, `lib/`), `app/(<slug>)/demo/<slug>/` (pages) et `public/demo/<slug>/` (images), dans un seul projet. Voir `docs/refonte/PLAN_REFONTE.md`.
+
 ### 4.1 Stack technique (imposée)
 | Élément | Choix | Justification |
 |---|---|---|
@@ -148,7 +150,7 @@ demoN/
 3. **Composants sans contenu.** Les composants `ui/` et `sections/` reçoivent leurs données en props.
 4. **Server Components par défaut.** `"use client"` seulement pour : menu mobile, slider avant/après, formulaire.
 5. **Génération statique.** Toutes les pages sont pré-rendues (SSG). `generateStaticParams` pour les services.
-6. **Duplication des démos.** Chaque démo est un projet autonome. Le **code commun** (composants, `lib/`, config de test) est maintenu dans une base de référence et **copié** dans chaque démo. Un script `scripts/sync-template` pourra propager les mises à jour **[À DÉCIDER : copie manuelle en V1, monorepo ou template GitHub en V2]**.
+6. **Duplication des démos.** Depuis V47, toutes les démos vivent dans le même projet : le **code commun** est dans `core/` (sans contenu), le code propre à un site dans `sites/<slug>/`, ses pages dans `app/(<slug>)/demo/<slug>/`, et le registre `sites/registry.ts` déclare chaque site une seule fois. Ajouter une démo = un dossier de site + son groupe de routes + son entrée au registre (script `new-site` à venir).
 7. **Un site = un thème.** Les couleurs et polices viennent de `theme` dans la config et alimentent des variables CSS / le thème Tailwind.
 
 ### 4.4 Modèle de contenu (`site.config.ts`)

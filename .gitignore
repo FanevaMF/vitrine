@@ -20,3 +20,7 @@ next-env.d.ts
 # Liens locaux vers les agents Claude (hors du dépôt)
 .claude/agents
 demo*/.claude/agents
+
+# Refonte : captures et rapports de parité (régénérables)
+docs/refonte/reference/
+test-results/

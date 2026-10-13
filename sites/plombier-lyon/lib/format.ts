@@ -1,0 +1,132 @@
+/**
+ * Formatage dépendant du pays (FR / CH / BE) : prix, téléphone, adresse, code postal.
+ * Aucun contenu métier ici : seulement des conventions typographiques et réglementaires.
+ */
+
+export type Country = "FR" | "CH" | "BE";
+export type Currency = "EUR" | "CHF";
+export type TaxMode = "none" | "incl";
+
+// ─── Prix ────────────────────────────────────────────────────────────────
+
+const TAX_SUFFIX: Record<Country, string> = { FR: "TTC", CH: "TVA incl.", BE: "TVAC" };
+
+export type FormatPriceOptions = {
+  country: Country;
+  locale: string;
+  currency: Currency;
+  /** "incl" ajoute la mention TTC / TVA incl. / TVAC selon le pays. */
+  tax?: TaxMode;
+};
+
+/** FR: "120 €" · CH: "CHF 120.–" · BE: "120 €". */
+export function formatPrice(amount: number, opts: FormatPriceOptions): string {
+  const { country, locale, currency, tax = "none" } = opts;
+  let base: string;
+  if (currency === "CHF") {
+    base = Number.isInteger(amount)
+      ? `CHF ${new Intl.NumberFormat("de-CH", { maximumFractionDigits: 0 }).format(amount)}.–`
+      : `CHF ${new Intl.NumberFormat("de-CH", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount)}`;
+  } else {
+    base = new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency,
+      minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+      maximumFractionDigits: 2,
+    }).format(amount);
+  }
+  return tax === "incl" ? `${base} ${TAX_SUFFIX[country]}` : base;
+}
+
+// ─── Téléphone ───────────────────────────────────────────────────────────
+
+const DIAL: Record<Country, { code: string; national: number[] }> = {
+  FR: { code: "33", national: [9] },
+  CH: { code: "41", national: [9] },
+  BE: { code: "32", national: [8, 9] },
+};
+
+function digitsOnly(raw: string): string {
+  return raw.replace(/[^\d+]/g, "");
+}
+
+/** Normalise vers E.164 ("+33465712345"), ou null si le numéro est invalide pour le pays. */
+export function toE164(raw: string, country: Country): string | null {
+  const { code, national } = DIAL[country];
+  let v = digitsOnly(raw);
+  if (v.startsWith("00")) v = `+${v.slice(2)}`;
+  let nationalPart: string;
+  if (v.startsWith(`+${code}`)) {
+    nationalPart = v.slice(code.length + 1).replace(/^0/, "");
+  } else if (v.startsWith("0") && !v.startsWith("+")) {
+    nationalPart = v.slice(1);
+  } else {
+    return null;
+  }
+  if (!/^\d+$/.test(nationalPart) || !national.includes(nationalPart.length)) return null;
+  return `+${code}${nationalPart}`;
+}
+
+export function isValidPhone(raw: string, country: Country): boolean {
+  return toE164(raw, country) !== null;
+}
+
+/** Lien tel: à partir d'un numéro affiché. */
+export function telHref(raw: string, country: Country): string | null {
+  const e164 = toE164(raw, country);
+  return e164 ? `tel:${e164}` : null;
+}
+
+function group(digits: string, sizes: number[]): string {
+  const out: string[] = [];
+  let i = 0;
+  for (const size of sizes) {
+    out.push(digits.slice(i, i + size));
+    i += size;
+  }
+  return out.join(" ");
+}
+
+/** FR "04 65 71 23 45" · CH "022 555 01 23" · BE "02 555 01 23" ou "0470 12 34 56". */
+export function formatPhone(raw: string, country: Country): string {
+  const e164 = toE164(raw, country);
+  if (!e164) return raw;
+  const local = `0${e164.slice(DIAL[country].code.length + 1)}`;
+  if (country === "FR") return group(local, [2, 2, 2, 2, 2]);
+  if (country === "CH") return group(local, [3, 3, 2, 2]);
+  return local.length === 10 ? group(local, [4, 2, 2, 2]) : group(local, [2, 3, 2, 2]);
+}
+
+// ─── Adresse et code postal ──────────────────────────────────────────────
+
+export type Address = { street: string; postalCode: string; city: string; region?: string };
+
+const POSTAL_CODE: Record<Country, RegExp> = {
+  FR: /^\d{5}$/,
+  CH: /^\d{4}$/,
+  BE: /^\d{4}$/,
+};
+
+export function postalCodeRegex(country: Country): RegExp {
+  return POSTAL_CODE[country];
+}
+
+export function isValidPostalCode(value: string, country: Country): boolean {
+  return POSTAL_CODE[country].test(value.trim());
+}
+
+/** Lignes d'adresse selon la convention du pays. */
+export function formatAddressLines(a: Address, country: Country): string[] {
+  const city = country === "CH" && a.region ? `${a.postalCode} ${a.city} ${a.region}` : `${a.postalCode} ${a.city}`;
+  return [a.street, city];
+}
+
+export function formatAddress(a: Address, country: Country): string {
+  return formatAddressLines(a, country).join(", ");
+}
+
+// ─── Dates ───────────────────────────────────────────────────────────────
+
+export function formatDate(date: Date, locale: string): string {
+  return new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(date);
+}

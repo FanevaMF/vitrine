@@ -7,18 +7,20 @@ import * as plombier from "@/sites/plombier-lyon/site.config";
 import * as restaurant from "@/sites/restaurant-marseille/site.config";
 import * as paysagiste from "@/sites/paysagiste-lausanne/site.config";
 import * as dentiste from "@/sites/dentiste-bruxelles/site.config";
+import * as tailleur from "@/sites/tailleur-luxembourg/site.config";
 import { locales as lausanneLocales } from "@/sites/paysagiste-lausanne/i18n/config";
 import { locales as bruxellesLocales } from "@/sites/dentiste-bruxelles/i18n/config";
+import { locales as luxembourgLocales } from "@/sites/tailleur-luxembourg/i18n/config";
 import { siteBySlug } from "@/sites/registry";
 
-export type Country = "FR" | "CH" | "BE";
+export type Country = "FR" | "CH" | "BE" | "LU";
 export type Lang = "fr" | "en" | "de" | "nl";
-export type Sector = "batiment" | "restauration" | "jardin" | "sante";
+export type Sector = "batiment" | "restauration" | "jardin" | "sante" | "mode";
 export type Feature = "devis" | "reservation" | "multilingue" | "avant-apres" | "carte";
 
-export const countryNames: Record<Country, string> = { FR: "France", CH: "Suisse", BE: "Belgique" };
+export const countryNames: Record<Country, string> = { FR: "France", CH: "Suisse", BE: "Belgique", LU: "Luxembourg" };
 export const langNames: Record<Lang, string> = { fr: "Français", en: "English", de: "Deutsch", nl: "Nederlands" };
-export const sectorNames: Record<Sector, string> = { batiment: "Artisans du bâtiment", restauration: "Restauration", jardin: "Jardin et paysage", sante: "Santé" };
+export const sectorNames: Record<Sector, string> = { batiment: "Artisans du bâtiment", restauration: "Restauration", jardin: "Jardin et paysage", sante: "Santé", mode: "Mode et couture" };
 export const featureNames: Record<Feature, string> = {
   devis: "Devis en ligne",
   reservation: "Réservation ou rendez-vous",
@@ -211,6 +213,40 @@ export const catalogue: CatalogueEntry[] = [
       { label: "Versie in het Nederlands", path: "/nl" },
     ],
     captures: captures("dentiste-bruxelles", "Accueil de la démo Émail : titre « Respirez. On s'occupe du reste. » à côté d'une molaire stylisée dans un cercle violet"),
+  },
+  {
+    slug: "tailleur-luxembourg",
+    name: tailleur.business.name,
+    trade: "Tailleur sur mesure",
+    city: "Luxembourg-Grund",
+    country: tailleur.settings.country,
+    sector: "mode",
+    locales: luxembourgLocales,
+    base: base("tailleur-luxembourg"),
+    demoHref: `${base("tailleur-luxembourg")}/fr`,
+    concept: "Fil d'or",
+    seo: {
+      title: "Exemple de site trilingue pour tailleur à Luxembourg",
+      description: "Démo de site trilingue (FR, DE, EN) pour un tailleur sur mesure à Luxembourg : collection, étoffes, mariage et rendez-vous en ligne. Atelier fictif.",
+    },
+    summary: "Un atelier de tailleur qui montre ses pièces : la collection en grand, les détails qui signent le sur-mesure, un nuancier à manipuler, en trois langues.",
+    highlights: [
+      "Français, allemand et anglais ; formats luxembourgeois (téléphone +352, code postal L-1234, RCS)",
+      "Collection en bento et fiche détaillée pour chacune des six pièces",
+      "Nuancier d'étoffes en éventail et points d'intérêt sur la photo d'accueil",
+      "Réservation d'une séance de mesures sur les créneaux de l'atelier (mode simulation)",
+      "Bouton de pause global pour toutes les animations",
+    ],
+    features: ["reservation", "multilingue"],
+    palette: palette(tailleur.theme.colors),
+    fonts: tailleur.theme.fonts,
+    pages: 48,
+    tour: [
+      { label: "La collection", path: "/fr/sur-mesure" },
+      { label: "Les étoffes", path: "/fr/etoffes" },
+      { label: "Deutsche Version", path: "/de" },
+    ],
+    captures: captures("tailleur-luxembourg", "Accueil de la démo Atelier Pétrusse : titre « Un costume qui n'existe qu'une fois. » à côté d'une photo en noir et blanc de mains qui boutonnent une veste, dans une arche dorée"),
   },
 ];
 

@@ -3,10 +3,13 @@ import { SITE_BASE as plombierLyon } from "./plombier-lyon/base";
 import { SITE_BASE as restaurantMarseille } from "./restaurant-marseille/base";
 import { SITE_BASE as paysagisteLausanne } from "./paysagiste-lausanne/base";
 import { SITE_BASE as dentisteBruxelles } from "./dentiste-bruxelles/base";
+import { SITE_BASE as tailleurLuxembourg } from "./tailleur-luxembourg/base";
 import * as lausanneI18n from "./paysagiste-lausanne/i18n/config";
 import * as bruxellesI18n from "./dentiste-bruxelles/i18n/config";
+import * as luxembourgI18n from "./tailleur-luxembourg/i18n/config";
 import { localizedRouting as lausanneRouting } from "./paysagiste-lausanne/i18n/routes";
 import { localizedRouting as bruxellesRouting } from "./dentiste-bruxelles/i18n/routes";
+import { localizedRouting as luxembourgRouting } from "./tailleur-luxembourg/i18n/routes";
 import { brand } from "./agence/site.config";
 
 /**
@@ -63,6 +66,14 @@ export const sites: readonly SiteEntry[] = [
     indexable: false,
     i18n: { hasLocale: bruxellesI18n.hasLocale, matchLocale: bruxellesI18n.matchLocale, routing: bruxellesRouting },
     legacyDir: "demo4",
+  },
+  {
+    slug: "tailleur-luxembourg",
+    base: tailleurLuxembourg,
+    kind: "demo",
+    status: "published",
+    indexable: false,
+    i18n: { hasLocale: luxembourgI18n.hasLocale, matchLocale: luxembourgI18n.matchLocale, routing: luxembourgRouting },
   },
 ];
 

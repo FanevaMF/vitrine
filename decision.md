@@ -1,6 +1,6 @@
 # Journal des décisions
 
-> Mis à jour le 13 octobre 2026.
+> Mis à jour le 14 octobre 2026.
 > **Règle :** une décision n'est marquée « Validée » que si le porteur du projet l'a confirmée. Les recommandations de Claude restent « Proposée » tant qu'elles ne sont pas validées.
 > Statuts : ✅ Validée · 🟡 Proposée (en attente) · ❌ Rejetée · 🔁 Remplacée
 
@@ -57,6 +57,10 @@
 | V45 | 12/10/2026 | **Photos de `demo4` validées et implémentation lancée** | « C'est bon, faire l'implémentation » : valide P24 (les 13 photos de `demo4/maquettes/planche-photos.html`). Implémentation du concept C à partir du socle de `demo3` (D4-4). Le nom « Émail » (P23) et les langues FR/NL/EN (P22) sont utilisés comme proposés, modifiables dans `site.config.ts` et `i18n/` |
 | V46 | 12/10/2026 | **Hero de `demo4` : molaire animée au lieu du ciel qui respire** | Demande du porteur du projet (« plus descriptif du dentaire, toujours animé », puis « enlever la brosse à dents ») : molaire qui flotte, bulles qui montent, éclats qui scintillent, ondes et cartes flottantes conservées ; « Inspirez / Expirez » retirés du hero (l'exercice de respiration reste plus bas) |
 | V47 | 13/10/2026 | **Un seul projet : site de l'offre, catalogue et démos** | Demande du porteur du projet : regrouper les 4 sites de démonstration dans **un seul projet** ; objectif : proposer un service de création de sites web à des professionnels **en Europe** (élargit V1, qui visait la France, la Suisse et la Belgique) et présenter **un catalogue de sites de démonstration ou de références**. Remplace V2, tranche P8 (code mutualisé) ; le déploiement « chaque démo depuis son sous-dossier » de V13 est à revoir. Restent à valider : l'architecture (Claude recommande une application Next.js avec un layout racine par site ; prototype du 13/10/2026 concluant), les adresses, les langues du site de l'offre et l'ordre de migration. Mise en œuvre : `PROMPT_REFONTE.md` |
+| V48 | 13/10/2026 | **Démo n° 5 = tailleur sur mesure à Luxembourg-ville (Luxembourg), dans la mode** | Option A proposée par Claude et acceptée par le porteur du projet (« ok pour A ») ; alternatives écartées : créatrice de robes de mariée à Paris, concept store à Anvers. Premier pays hors France, Suisse et Belgique. Direction demandée : **design luxe aux couleurs classiques, original, avec beaucoup d'animation**. Slug proposé `tailleur-luxembourg`. Plan et maquettes : `docs/tailleur-luxembourg/` |
+| V49 | 13–14/10/2026 | **Démo n° 5 : maquette A « Fil d'or », version produit, et implémentation** | Retour du porteur du projet sur A : « cela montre plutôt le métier mais pas le produit », garder le bloc « Le nuancier, à toucher du doigt » → v2 centrée sur les vêtements (collection, détails, lookbook, mariage), v1 conservée ; puis « implementer » (14/10). Valide P34. Le nom « Atelier Pétrusse » (P32) et les langues FR / DE / EN (P33) sont utilisés comme proposés, modifiables dans `site.config.ts` et `i18n/` |
+| V50 | 14/10/2026 | **Photos de la démo n° 5 validées** | « Oui, télécharger les 17 » : 17 photos Unsplash (liste, photographes et usages dans `public/demo/tailleur-luxembourg/images/CREDITS.md`), converties en WebP ≤ 150 Ko |
+| V51 | 14/10/2026 | **Démo n° 5 : nuancier en thème nuit et nouvelle photo du hero** | Le bloc « Le nuancier, à toucher du doigt » (section ivoire) « ne suit pas le thème du site » → fond nuit, étiquettes et filets dorés, halo or (accueil et page Étoffes). Hero : photo n° 1 de `docs/tailleur-luxembourg/maquettes/planche-hero.html` choisie par le porteur du projet (Pablo Lancaster Jones, noir et blanc, 5504 × 8256 px) ; points d'intérêt revus (revers, boutonnière, manche) ; l'ancienne photo est retirée |
 
 ---
 
@@ -134,6 +138,11 @@ Elles découlent de V4 et du cahier des charges. Le porteur du projet peut les c
 | T65 | 13/10/2026 | Images de partage servies par une route stable `share-image` (par site, et par langue pour les sites multilingues) ; `proxy.ts` laisse passer tout fichier | Dans un groupe de routes, Next suffixe `opengraph-image` ; les images des démos multilingues étaient redirigées (R17, R18) |
 | T66 | 13/10/2026 | Contrôle `npm run check:assets` : ressources et liens internes de toutes les pages, sur serveur lancé | La parité HTML ne voit pas un fichier non servi (R19) ; 621/621 ressources, 140/140 liens |
 | T67 | 13/10/2026 | Bouton « Retour à Vitrine » (traduit : Back to, Zurück zu, Terug naar) dans le bandeau de chaque démo, vers l'accueil du site de l'offre (`/`, donc `http://localhost:3000/` en local) ; composant `core/components/BackToPlatform`, libellés dans `sites/registry.ts` (`platformHome`), nom tiré de la config du site de l'offre | Demande du porteur du projet ; adresse relative pour rester valable une fois en ligne. Sur mobile, le bandeau gagne une ligne |
+| T68 | 14/10/2026 | Démo n° 5 créée dans le projet unique à partir du code de Bruxelles (i18n, rendez-vous, garde-fous du formulaire) : `sites/tailleur-luxembourg/`, `app/(tailleur-luxembourg)/`, registre (`status: "published"`, `noindex`), fiche du catalogue (secteur « Mode et couture », pays LU), captures | Duplication prévue par le principe 5 de `CLAUDE.md` ; 48 pages (10 pages + 6 pièces, × 3 langues) |
+| T69 | 14/10/2026 | Formats luxembourgeois dans `lib/format.ts` (copie du site) : téléphone sans préfixe national « 0 » (fixes 4 à 8 chiffres, mobiles 9, à vérifier, C5), code postal `L-1234` ; le formulaire accepte aussi tout numéro international `+indicatif` (clientèle frontalière) | Le schéma belge supposait un « 0 » initial |
+| T70 | 14/10/2026 | Type schema.org `ClothingStore` (aucun type « tailleur »), `priceRange`, aucun avis ; pièces publiées en `Service` | À confirmer au validateur de données structurées |
+| T71 | 14/10/2026 | Mouvement : l'arche du hero se dévoile par un cache qui glisse (transform) au lieu d'un `clip-path` ; parallaxe du lookbook et du mariage en CSS natif (`animation-timeline: view()`) ; photos principales des fiches et de la page Mariage affichées sans animation (LCP) | Règle « transform et opacity seulement » et « le LCP n'attend jamais une animation » |
+| T72 | 14/10/2026 | Site de l'offre : « Quatre » → « Cinq » démos (catalogue, FAQ des pays avec le Luxembourg) ; positionnement « France, Suisse, Belgique » de l'accueil et des pages légales laissé tel quel | Seuls les textes devenus faux ont été corrigés ; le positionnement reste à décider (P26) |
 
 > T12 et T13 sont appliqués (phase 2). T14 est appliqué pour 6 photos. T15 reste à vérifier en phase 5 (SEO).
 
@@ -174,6 +183,9 @@ Elles découlent de V4 et du cahier des charges. Le porteur du projet peut les c
 | P29 | Suppression des dossiers `demo1` … `demo4` | Après validation de la parité par le porteur du projet ; plans, journaux et maquettes déplacés dans `sites/<slug>/docs/` | Les garder un temps | Phase 7 |
 | P30 | Dépendances de test | Installer Playwright (+ Chromium), `@axe-core/playwright`, Vitest et Lighthouse CI (liste et tailles à présenter avant) | Tests manuels seulement | Phase 6 |
 | P31 | Déploiement | Un seul projet Vercel à la racine du dépôt (remplace « chaque démo depuis son sous-dossier » de V13) | Un projet par site | Mise en ligne |
+| P32 | Nom fictif de la démo n° 5 | « Atelier Pétrusse » (vallée de la Pétrusse, au cœur de Luxembourg-ville) ; à vérifier au RCS (LBR) avant usage | « Maison Grund » | Phase 3 (`docs/tailleur-luxembourg/PLAN.md`) |
+| P33 | Langues de la démo n° 5 | FR (défaut) + DE + EN, architecture i18n de Lausanne / Bruxelles | Ajouter le luxembourgeois (LB) ; FR + EN seulement | Phase 1 |
+| P34 | ~~Direction visuelle de la démo n° 5~~ → validée (V49) | Concept A « Fil d'or » (nuit + or). **13/10 :** le porteur du projet préfère A mais veut « le produit, pas le métier » et garder le bloc « Le nuancier, à toucher du doigt » → v2 produit proposée (`A-fil-d-or.html`, v1 gardée), à valider | B « Patron » (papier + bordeaux), C « Doublure » (vert anglais + cognac) | Phase 4 |
 
 ---
 
@@ -185,6 +197,7 @@ Elles découlent de V4 et du cahier des charges. Le porteur du projet peut les c
 | C2 | Mentions légales et politiques de confidentialité par pays | Bases à faire valider par un juriste ; pas de conseil juridique |
 | C4 | Publicité des soins de santé en Belgique (`demo4`) | Cadre résumé dans `demo4/PLAN_DEMO4.md` § 1.2 (loi du 15/04/1958, arrêt CJUE C-339/15, art. 127 § 2 de la loi du 14/07/1994) ; **statut actuel de la loi de 1958 non établi** : à vérifier par un juriste avant tout usage réel |
 | C3 | Conditions des licences Unsplash / Pexels au moment du téléchargement | Les licences peuvent évoluer ; noter la version consultée dans `CREDITS.md` |
+| C5 | Mentions légales et numéros au Luxembourg (démo n° 5) | Format RCS (« B 123456 »), autorisation d'établissement, TVA « LU » + 8 chiffres, autorité CNPD, plage de numéros fictifs (ILR) : **non vérifiés** au 13/10/2026, à confirmer avant usage ; proposé : même solution que la Suisse (numéro trop court, marqué « fictif ») |
 
 ---
 
@@ -192,6 +205,9 @@ Elles découlent de V4 et du cahier des charges. Le porteur du projet peut les c
 
 | Date | Changement |
 |---|---|
+| 14/10/2026 | Ajout de V51 (nuancier sombre, photo du hero) |
+| 14/10/2026 | Ajout de V49, V50 (démo n° 5 : version produit, implémentation, photos) et T68–T72 ; P34 validée |
+| 13/10/2026 | Ajout de V48 (démo n° 5 : tailleur à Luxembourg), P32–P34 et C5 |
 | 13/10/2026 | Ajout de V47 (un seul projet : site de l'offre, catalogue et démos) ; V2 remplacée, P8 tranchée |
 | 13/10/2026 | Ajout de T53–T64 (mise en œuvre du projet unique) et P25–P31 ; puis T65–T66 (images des démos multilingues, contrôle des ressources) et T67 (bouton de retour) |
 | 12/10/2026 | Ajout de V46 (hero dentaire de `demo4`) |

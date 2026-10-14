@@ -21,6 +21,7 @@ const DEMOS = [
   { slug: "restaurant-marseille", path: "/demo/restaurant-marseille" },
   { slug: "paysagiste-lausanne", path: "/demo/paysagiste-lausanne/fr" },
   { slug: "dentiste-bruxelles", path: "/demo/dentiste-bruxelles/fr" },
+  { slug: "tailleur-luxembourg", path: "/demo/tailleur-luxembourg/fr" },
 ];
 const VIEWPORTS = [
   { name: "bureau", width: 1440, height: 900, scale: 1, mobile: false, outWidth: 1280 },

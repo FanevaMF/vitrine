@@ -36,7 +36,7 @@ export const home = {
   },
   catalogue: {
     eyebrow: "Catalogue",
-    title: "Quatre métiers, quatre identités",
+    title: "Cinq métiers, cinq identités",
     text: "Chaque démo a sa palette, ses typographies, sa structure et ses animations. Elles servent de point de départ : votre site reprend ce qui vous ressemble, avec votre contenu et vos photos.",
     link: "Voir tout le catalogue",
   },
@@ -78,7 +78,7 @@ export const home = {
       },
       {
         q: "Dans quels pays et quelles langues ?",
-        a: "France, Suisse et Belgique aujourd'hui, en français, allemand, néerlandais ou anglais. D'autres pays européens sont prévus.",
+        a: "France, Suisse, Belgique et Luxembourg aujourd'hui, en français, allemand, néerlandais ou anglais. D'autres pays européens sont prévus.",
       },
     ],
   },
@@ -102,11 +102,11 @@ export const catalogueIndex = {
   seo: {
     title: "Exemples de sites vitrines : artisan, restaurant, santé",
     description:
-      "Quatre démos complètes de sites vitrines : plombier à Lyon, restaurant à Marseille, paysagiste à Lausanne, dentiste à Bruxelles. Entreprises fictives.",
+      "Cinq démos de sites vitrines : plombier à Lyon, restaurant à Marseille, paysagiste à Lausanne, dentiste à Bruxelles et tailleur à Luxembourg (fictifs).",
   },
   eyebrow: "Catalogue",
   title: "Exemples de sites vitrines",
-  lead: "Quatre sites complets, chacun avec son métier, son pays, ses langues et son identité visuelle. Ouvrez-les, cliquez partout : ce sont de vrais sites, pour des entreprises fictives.",
+  lead: "Cinq sites complets, chacun avec son métier, son pays, ses langues et son identité visuelle. Ouvrez-les, cliquez partout : ce sont de vrais sites, pour des entreprises fictives.",
   honesty: "Entreprises, personnes, avis, prix et coordonnées fictifs. Photos issues d'Unsplash.",
   filters: {
     label: "Filtrer les exemples",

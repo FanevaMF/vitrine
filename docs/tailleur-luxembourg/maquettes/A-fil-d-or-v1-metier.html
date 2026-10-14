@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="fr-LU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette A — Fil d'or · Atelier Pétrusse</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Maquette d'aperçu : polices chargées depuis Google Fonts pour la démonstration seulement (auto-hébergées via next/font à l'implémentation). */
+:root{
+ --nuit:#0E1624;--nuit2:#16213A;--nuit3:#1D2A47;--ivoire:#F3EDE2;--muted:#A8A196;--muted-l:#5E5649;
+ --or:#C9A45C;--or-h:#D9B977;--or-txt:#7E6129;--line:rgba(201,164,92,.28);
+ --ease:cubic-bezier(.22,1,.36,1);--ease-io:cubic-bezier(.65,0,.35,1);
+ --dur-fast:160ms;--dur-base:320ms;--dur-slow:900ms;--stagger:90ms;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--nuit);color:var(--ivoire);font:17px/1.7 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.02}
+em{font-style:italic;color:var(--or)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--or);outline-offset:4px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+@media(min-width:900px){.wrap{padding:0 40px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{font:600 12px/1 "Hanken Grotesk";letter-spacing:.32em;text-transform:uppercase;color:var(--or);display:inline-flex;align-items:center;gap:14px}
+.eyebrow:before{content:"";width:34px;height:1px;background:currentColor}
+
+/* bandeau démo + pause */
+.demo{background:#070C15;color:var(--muted);font-size:13px;padding:8px 16px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;align-items:center;text-align:center}
+.demo button{background:none;border:1px solid var(--line);color:var(--ivoire);border-radius:99px;padding:4px 12px;font:inherit;cursor:pointer}
+.demo button:hover{border-color:var(--or)}
+
+/* en-tête */
+header{position:sticky;top:0;z-index:40;background:rgba(14,22,36,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:42px;height:42px}
+.logo b{font:400 1.35rem "Bodoni Moda";letter-spacing:.02em;display:block;line-height:1}
+.logo small{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+nav.main{display:none;gap:30px;font-size:15px}
+nav.main a{text-decoration:none;color:var(--muted);position:relative;padding:6px 0;transition:color var(--dur-base)}
+nav.main a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--or);transform:scaleX(0);transform-origin:right;transition:transform var(--dur-base) var(--ease)}
+nav.main a:hover{color:var(--ivoire)}nav.main a:hover:after{transform:scaleX(1);transform-origin:left}
+@media(min-width:1100px){nav.main{display:flex}}
+.hright{display:flex;align-items:center;gap:14px}
+.lang{display:flex;font-size:12px;letter-spacing:.14em}
+.lang a{padding:6px 7px;text-decoration:none;color:var(--muted)}
+.lang a[aria-current]{color:var(--or)}
+
+/* boutons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 28px;background:var(--or);color:var(--nuit);text-decoration:none;font-weight:600;letter-spacing:.04em;overflow:hidden;isolation:isolate;transition:transform var(--dur-base) var(--ease)}
+.btn:before{content:"";position:absolute;inset:0;background:var(--or-h);transform:translateX(-101%);transition:transform .55s var(--ease);z-index:-1}
+.btn:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);z-index:-1}
+.btn:hover:before{transform:none}
+.btn:hover:after{animation:sheen .9s var(--ease)}
+@keyframes sheen{to{transform:translateX(420%) skewX(-20deg)}}
+.btn .ar{transition:transform var(--dur-base) var(--ease)}.btn:hover .ar{transform:translateX(5px)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ivoire);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:before{background:rgba(201,164,92,.12)}
+.hide-s{display:none}@media(min-width:640px){.hide-s{display:inline-flex}}
+
+/* révélations */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity var(--dur-slow) var(--ease),transform var(--dur-slow) var(--ease);transition-delay:calc(var(--i,0)*var(--stagger))}
+.js .rv.in{opacity:1;transform:none}
+.mask{display:block;overflow:hidden;padding-bottom:.08em}
+.mask>span{display:block}
+.js .mask>span{transform:translateY(110%);animation:rise 1.1s var(--ease) forwards;animation-delay:calc(200ms + var(--i,0)*140ms)}
+@keyframes rise{to{transform:none}}
+
+/* ===== HERO ===== */
+.hero{position:relative;padding:56px 0 90px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 78% 30%,rgba(201,164,92,.13),transparent 70%),radial-gradient(40% 40% at 10% 90%,rgba(29,42,71,.9),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:56px}
+@media(min-width:1000px){.hero .wrap{grid-template-columns:1.15fr .85fr;align-items:center;min-height:calc(100vh - 160px)}}
+.hero h1{font-size:clamp(3rem,9vw,7.2rem);margin:26px 0 8px}
+.stitch{position:relative;height:30px;max-width:520px;margin:6px 0 28px}
+.stitch svg{width:100%;height:30px;display:block}
+.stitch .cover{position:absolute;inset:0 -2px;background:var(--nuit);transform-origin:right}
+.js .stitch .cover{animation:unveil 2.2s var(--ease-io) .9s forwards}
+@keyframes unveil{to{transform:scaleX(0)}}
+.stitch .needle{position:absolute;top:2px;left:0;width:64px;height:26px;opacity:0}
+.js .stitch .needle{animation:sew 2.2s var(--ease-io) .9s forwards}
+@keyframes sew{0%{opacity:1;transform:translateX(-10px)}92%{opacity:1}100%{opacity:0;transform:translateX(min(480px,80vw))}}
+.no-js-hide{display:none}.js .no-js-hide{display:block}
+.hero p.lead{max-width:520px;color:var(--muted);font-size:1.1rem}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:46px;font-size:13px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.facts b{display:block;font:400 1.6rem "Bodoni Moda";letter-spacing:0;text-transform:none;color:var(--ivoire)}
+
+/* scène : buste, veste, échantillons, sceau */
+.stage{position:relative;aspect-ratio:4/5;max-width:520px;width:100%;margin:0 auto}
+.stage .arch{position:absolute;inset:6% 10% 0;border:1px solid var(--line);border-radius:999px 999px 0 0;background:linear-gradient(180deg,var(--nuit2),var(--nuit) 85%)}
+.stage .arch:after{content:"";position:absolute;inset:14px;border:1px solid rgba(201,164,92,.12);border-radius:inherit}
+.jacket{position:absolute;left:18%;right:18%;top:12%;bottom:0}
+.jacket svg{width:100%;height:100%;overflow:visible}
+.jacket .p{fill:none;stroke:var(--or);stroke-width:1.3;vector-effect:non-scaling-stroke}
+.jacket .f{fill:var(--nuit3)}
+.jacket .btnc{fill:var(--or)}
+.js .jacket .part{opacity:0;transform:translateY(16px);animation:part .9s var(--ease) forwards;animation-delay:calc(700ms + var(--i)*160ms);transform-box:fill-box;transform-origin:center}
+@keyframes part{to{opacity:1;transform:none}}
+.js .jacket .btnc{transform:scale(0);animation:pop .5s var(--ease) forwards;animation-delay:calc(1700ms + var(--i)*140ms);transform-box:fill-box;transform-origin:center}
+@keyframes pop{to{transform:scale(1)}}
+.swatch{position:absolute;width:30%;aspect-ratio:1;box-shadow:0 30px 50px -25px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.06)}
+.swatch:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.14),transparent 45%)}
+.swatch span{position:absolute;left:8px;bottom:-24px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.sw1{left:-2%;top:18%;--r:-8deg;animation:float1 9s var(--ease-io) infinite}
+.sw2{right:-4%;top:46%;--r:7deg;width:26%;animation:float1 11s var(--ease-io) -3s infinite}
+.sw3{left:6%;bottom:6%;--r:4deg;width:22%;animation:float1 10s var(--ease-io) -6s infinite}
+.swatch{transform:rotate(var(--r))}
+@keyframes float1{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-16px) rotate(calc(var(--r) + 3deg))}}
+.seal{position:absolute;right:2%;top:2%;width:28%;aspect-ratio:1}
+.seal svg{width:100%;height:100%;animation:spin 26s linear infinite}
+.seal text{font:600 9.4px "Hanken Grotesk";letter-spacing:3.1px;fill:var(--or);text-transform:uppercase}
+.seal i{position:absolute;inset:34%;border-radius:50%;background:var(--or);display:grid;place-items:center;font:italic 400 1.2rem "Bodoni Moda";color:var(--nuit);font-style:italic}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* tissus (motifs CSS, décoratifs) */
+.t-flanelle{background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.08) 1px,transparent 1.5px) 0 0/5px 5px,radial-gradient(circle at 70% 60%,rgba(0,0,0,.18) 1px,transparent 1.5px) 0 0/7px 7px,#6B6F78}
+.t-galles{background:repeating-linear-gradient(0deg,rgba(255,255,255,.0) 0 8px,rgba(240,226,200,.16) 8px 9px,transparent 9px 14px,rgba(240,226,200,.1) 14px 15px,transparent 15px 26px),repeating-linear-gradient(90deg,transparent 0 8px,rgba(240,226,200,.16) 8px 9px,transparent 9px 14px,rgba(240,226,200,.1) 14px 15px,transparent 15px 26px),repeating-linear-gradient(45deg,#3B3F48 0 2px,#2F333B 2px 4px)}
+.t-craie{background:repeating-linear-gradient(90deg,transparent 0 13px,rgba(243,237,226,.55) 13px 14px),#1A2338}
+.t-chevron{background:linear-gradient(135deg,rgba(0,0,0,.22) 25%,transparent 25%) -6px 0/12px 12px,linear-gradient(225deg,rgba(0,0,0,.22) 25%,transparent 25%) -6px 0/12px 12px,linear-gradient(315deg,rgba(0,0,0,.22) 25%,transparent 25%) 0 0/12px 12px,linear-gradient(45deg,rgba(0,0,0,.22) 25%,transparent 25%) 0 0/12px 12px,#7A6A55}
+.t-tweed{background:repeating-linear-gradient(45deg,rgba(201,164,92,.25) 0 1px,transparent 1px 5px),repeating-linear-gradient(-45deg,rgba(30,60,40,.5) 0 1px,transparent 1px 4px),#5A5A3E}
+.t-velours{background:radial-gradient(120% 90% at 30% 20%,#8A2C3A,#4A121C 70%)}
+.t-lin{background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px),#D9CDB6}
+
+/* défilant */
+.marquee{border-block:1px solid var(--line);background:var(--nuit2);overflow:hidden;padding:20px 0}
+.marquee .track{display:flex;width:max-content;animation:scrollx 40s linear infinite}
+.marquee span{font:italic 400 1.5rem "Bodoni Moda";padding:0 28px;white-space:nowrap;display:flex;align-items:center;gap:56px}
+.marquee span:after{content:"✂";font-style:normal;font-size:1rem;color:var(--or)}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+
+/* sections */
+section.s{padding:110px 0}
+.head{display:grid;gap:18px;margin-bottom:60px;max-width:760px}
+.head h2{font-size:clamp(2.3rem,5.4vw,4.4rem)}
+.head p{color:var(--muted);max-width:560px}
+
+/* les trois rendez-vous : récit au défilement */
+.story{display:grid;gap:40px}
+@media(min-width:960px){.story{grid-template-columns:.9fr 1.1fr;gap:80px}}
+.story .pin{position:relative}
+@media(min-width:960px){.story .pin{position:sticky;top:120px;height:calc(100vh - 180px);display:flex;align-items:center}}
+.bignum{position:relative;width:100%;aspect-ratio:1;max-width:440px}
+.bignum .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed var(--line)}
+.bignum .ring.r2{inset:9%;border-style:solid;border-color:rgba(201,164,92,.16)}
+.bignum .bobbin{position:absolute;inset:0;animation:spin 40s linear infinite}
+.bignum .bobbin:before{content:"";position:absolute;left:50%;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--or);box-shadow:0 0 22px var(--or)}
+.bignum b{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(8rem,20vw,15rem)/1 "Bodoni Moda";color:var(--ivoire);opacity:0;transform:translateY(30px) scale(.94);transition:opacity .4s var(--ease),transform .9s var(--ease)}
+.bignum b.on{opacity:1;transform:none}
+.bignum b.on em{color:var(--or)}
+html:not(.js) .bignum b:first-of-type{opacity:1;transform:none}
+.steps{position:relative;padding-left:44px}
+.steps .rail{position:absolute;left:10px;top:8px;bottom:8px;width:1px;background:repeating-linear-gradient(180deg,var(--line) 0 8px,transparent 8px 14px)}
+.steps .rail i{position:absolute;inset:0;background:repeating-linear-gradient(180deg,var(--or) 0 8px,transparent 8px 14px);transform-origin:top;transform:scaleY(var(--p,0))}
+html:not(.js) .steps .rail i{transform:none}
+.step{padding:40px 0 90px;opacity:.38;transition:opacity .6s var(--ease)}
+.step.on,html:not(.js) .step{opacity:1}
+.step .dot{position:absolute;left:3px;width:15px;height:15px;border-radius:50%;border:1px solid var(--or);background:var(--nuit);margin-top:14px;transition:transform .5s var(--ease),background .5s}
+.step.on .dot{background:var(--or);transform:scale(1.25)}
+.step small{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--or)}
+.step h3{font-size:clamp(2rem,3.6vw,3rem);margin:10px 0 16px}
+.step p{color:var(--muted);max-width:520px}
+.step ul{list-style:none;margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
+.step li{font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:99px}
+
+/* nuancier (section claire) */
+.light{background:var(--ivoire);color:var(--nuit)}
+.light .eyebrow{color:var(--or-txt)}
+.light em{color:var(--or-txt)}
+.light .head p{color:var(--muted-l)}
+.nuancier{display:grid;gap:56px;align-items:center}
+@media(min-width:960px){.nuancier{grid-template-columns:1.2fr .8fr}}
+.fan{position:relative;height:440px;max-width:620px;width:100%;margin:0 auto}
+.fan button{position:absolute;left:calc(50% - 70px);bottom:20px;width:140px;height:340px;border:0;cursor:pointer;transform-origin:50% 92%;transform:rotate(0deg);transition:transform 1.1s var(--ease),box-shadow .4s;box-shadow:0 30px 40px -28px rgba(14,22,36,.7);border-radius:4px 4px 2px 2px;overflow:hidden;text-align:left;padding:0;font:inherit}
+.fan button:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.18),transparent 40%)}
+.fan button .lab{position:absolute;left:0;right:0;bottom:0;padding:12px;background:var(--ivoire);color:var(--nuit);font-size:12px;letter-spacing:.06em;border-top:1px solid rgba(14,22,36,.1)}
+.fan button .lab b{display:block;font:400 1.05rem "Bodoni Moda";letter-spacing:0}
+.fan button .pin-dot{position:absolute;left:50%;bottom:8%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--or);z-index:2;box-shadow:0 0 0 3px var(--ivoire)}
+.fan.open button{transform:rotate(var(--a)) translateY(var(--y,0))}
+html:not(.js) .fan button,.fan.open button{transform:rotate(var(--a))}
+.fan button:hover,.fan button[aria-pressed=true]{--y:-26px}
+.fan button[aria-pressed=true]{box-shadow:0 0 0 2px var(--or-txt),0 40px 50px -26px rgba(14,22,36,.8);z-index:5}
+.fan button:focus-visible{outline-color:var(--or-txt);z-index:6}
+.detail{border-top:1px solid rgba(14,22,36,.15);padding-top:26px}
+.detail h3{font-size:2.6rem;margin:8px 0 14px}
+.detail p{color:var(--muted-l)}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin-top:22px;font-size:15px}
+.detail dt{color:var(--muted-l);letter-spacing:.12em;text-transform:uppercase;font-size:12px;padding-top:3px}
+.detail .swap{transition:opacity .35s var(--ease),transform .5s var(--ease)}
+.detail .swap.out{opacity:0;transform:translateY(10px)}
+.lnk{color:var(--or-txt);font-weight:600;text-underline-offset:6px}
+
+/* pièces */
+.cards{display:grid;gap:18px}
+@media(min-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1050px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;padding:34px 30px 30px;background:var(--nuit2);border:1px solid var(--line);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;min-height:300px;transition:transform .6s var(--ease),border-color .4s}
+.card:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(201,164,92,.16) 48%,transparent 66%);transform:translateX(-100%);transition:transform 1s var(--ease)}
+.card:hover{transform:translateY(-6px);border-color:var(--or)}
+.card:hover:before{transform:translateX(100%)}
+.card .ico{width:54px;height:54px;margin-bottom:auto}
+.card .ico *{fill:none;stroke:var(--or);stroke-width:1.2}
+.card h3{font-size:2rem;margin:34px 0 8px}
+.card p{color:var(--muted);font-size:15px}
+.card .price{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.card .price b{font:400 1.2rem "Bodoni Moda";color:var(--ivoire)}
+.card .arr{display:inline-block;transition:transform .4s var(--ease);color:var(--or)}
+.card:hover .arr{transform:translateX(6px)}
+.note{font-size:13px;color:var(--muted);margin-top:22px}
+
+/* chiffres */
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+@media(min-width:900px){.nums{grid-template-columns:repeat(4,1fr)}}
+.nums div{background:var(--nuit);padding:38px 26px}
+.nums b{display:block;font:400 clamp(3rem,6vw,4.6rem)/1 "Bodoni Moda";color:var(--or)}
+.nums span{display:block;margin-top:12px;color:var(--muted);font-size:14px}
+
+/* manifeste mot à mot */
+.manifest{padding:130px 0;background:var(--nuit2);border-block:1px solid var(--line)}
+.manifest p{font:400 clamp(1.9rem,4.4vw,3.5rem)/1.25 "Bodoni Moda";max-width:1050px}
+.js .manifest .w{opacity:.16;transition:opacity .5s var(--ease)}
+.js .manifest .w.lit{opacity:1}
+.manifest .sig{margin-top:34px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+
+/* appel final */
+.final{position:relative;padding:140px 0;text-align:center;overflow:hidden}
+.final .loop{position:absolute;left:50%;top:50%;width:min(760px,130vw);aspect-ratio:1;translate:-50% -50%;pointer-events:none}
+.final .loop svg{width:100%;height:100%;animation:spin 60s linear infinite}
+.final h2{position:relative;font-size:clamp(2.6rem,7vw,6rem);max-width:900px;margin:22px auto 26px}
+.final p{position:relative;color:var(--muted);max-width:520px;margin:0 auto 36px}
+.final .cta{justify-content:center;position:relative}
+
+/* pied de page */
+footer{border-top:1px solid var(--line);padding:70px 0 34px;font-size:15px;color:var(--muted)}
+footer .grid{display:grid;gap:40px}
+@media(min-width:900px){footer .grid{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+footer h4{font:600 12px "Hanken Grotesk";letter-spacing:.3em;text-transform:uppercase;color:var(--or);margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a{text-decoration:none}footer a:hover{color:var(--ivoire)}
+footer .big{font:italic 400 clamp(3rem,12vw,10rem)/1 "Bodoni Moda";color:var(--ivoire);opacity:.08;margin-top:60px;white-space:nowrap;overflow:hidden}
+footer .legal{display:flex;flex-wrap:wrap;gap:16px 28px;margin-top:22px;font-size:13px}
+
+/* curseur bobine (décoratif, souris seulement) */
+.cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--or);border-radius:50%;pointer-events:none;z-index:99;opacity:0;transition:opacity .3s,width .3s,height .3s,margin .3s}
+.cursor.on{opacity:.8}
+.cursor.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(201,164,92,.08)}
+
+/* barre mobile */
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;display:flex;gap:8px;padding:8px;background:rgba(22,33,58,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line)}
+.mbar .btn{flex:1;justify-content:center;min-height:48px;padding:0 12px}
+@media(min-width:900px){.mbar{display:none}}
+@media(max-width:899px){footer{padding-bottom:110px}}
+
+/* pause et mouvement réduit */
+.paused *,.paused *:before,.paused *:after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .js .rv,.js .mask>span,.js .jacket .part,.js .jacket .btnc{opacity:1;transform:none}
+ .js .stitch .cover{transform:scaleX(0)}.js .stitch .needle{display:none}
+ .js .manifest .w{opacity:1}.cursor{display:none}#pause{display:none}
+}
+</style></head>
+<body>
+<div class="demo"><span>Maquette A « Fil d'or » — site de démonstration, entreprise fictive.</span><button id="pause" type="button" aria-pressed="false">Mettre les animations en pause</button></div>
+
+<header><div class="wrap">
+ <a class="logo" href="#" aria-label="Atelier Pétrusse, accueil">
+  <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="#C9A45C"/><circle cx="21" cy="21" r="16.5" fill="none" stroke="#C9A45C" stroke-dasharray="2 2.4" opacity=".7"/><text x="21" y="26.5" text-anchor="middle" font-family="Bodoni Moda,serif" font-style="italic" font-size="15" fill="#F3EDE2">AP</text></svg>
+  <span><b>Atelier Pétrusse</b><small>Tailleur · Luxembourg</small></span>
+ </a>
+ <nav class="main" aria-label="Navigation principale"><a href="#rdv">Savoir-faire</a><a href="#etoffes">Étoffes</a><a href="#pieces">Sur mesure</a><a href="#pieces">Mariage</a><a href="#contact">L'atelier</a></nav>
+ <div class="hright">
+  <nav class="lang" aria-label="Langue"><a href="#" aria-current="true" lang="fr">FR</a><a href="#" lang="de">DE</a><a href="#" lang="en">EN</a></nav>
+  <a class="btn sm hide-s" href="#contact">Rendez-vous</a>
+ </div>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+ <div>
+  <span class="eyebrow">Tailleur sur mesure · Grund, Luxembourg</span>
+  <h1><span class="mask"><span style="--i:0">L'élégance</span></span><span class="mask"><span style="--i:1">se coud</span></span><span class="mask"><span style="--i:2"><em>à la main.</em></span></span></h1>
+  <div class="stitch" aria-hidden="true">
+   <svg viewBox="0 0 520 30" preserveAspectRatio="none"><path d="M2 15 H518" stroke="#C9A45C" stroke-width="1.6" stroke-dasharray="10 7" fill="none"/></svg>
+   <span class="cover no-js-hide"></span>
+   <svg class="needle no-js-hide" viewBox="0 0 64 26"><path d="M2 13 C20 13 40 11 62 12 L62 14 C40 15 20 13 2 13Z" fill="#E7DCC6"/><ellipse cx="56" cy="13" rx="4" ry="1.4" fill="#0E1624"/><path d="M58 13 C66 2 74 24 82 12" stroke="#C9A45C" fill="none" stroke-width="1.2" transform="translate(-24 0)"/></svg>
+  </div>
+  <p class="lead rv" style="--i:6">Costumes, vestes et chemises coupés pour vous seul, en trois rendez-vous, dans notre atelier de la ville basse. Nous vous recevons en français, en allemand ou en anglais.</p>
+  <div class="cta rv" style="--i:7"><a class="btn" href="#contact">Réserver une séance de mesures <span class="ar">→</span></a><a class="btn ghost" href="#rdv">Découvrir le savoir-faire</a></div>
+  <div class="facts rv" style="--i:8"><div><b>3</b>rendez-vous</div><div><b>≈ 50 h</b>de travail main*</div><div><b>FR · DE · EN</b>langues</div></div>
+ </div>
+ <div class="stage" aria-hidden="true">
+  <div class="arch"></div>
+  <div class="jacket"><svg viewBox="0 0 300 380">
+   <g class="part" style="--i:0"><path class="f" d="M150 40 L96 52 L58 78 L40 190 L48 372 L252 372 L260 190 L242 78 L204 52 Z"/></g>
+   <g class="part" style="--i:1"><path class="p" d="M150 40 L96 52 L58 78 L40 190 L48 372 L252 372 L260 190 L242 78 L204 52 Z"/></g>
+   <g class="part" style="--i:2"><path class="p" d="M118 48 L150 190 L182 48 M118 48 L104 70 L128 110 L112 126 L150 190 M182 48 L196 70 L172 110 L188 126 L150 190"/></g>
+   <g class="part" style="--i:3"><path class="p" d="M150 190 L150 372 M70 250 h46 M184 250 h46 M196 136 h34" stroke-dasharray="4 4"/></g>
+   <g class="part" style="--i:4"><path class="p" d="M58 78 C40 70 20 90 14 140 L6 300 M242 78 C260 70 280 90 286 140 L294 300"/></g>
+   <circle class="btnc" style="--i:0" cx="150" cy="232" r="5"/><circle class="btnc" style="--i:1" cx="150" cy="276" r="5"/>
+  </svg></div>
+  <div class="swatch sw1 t-galles"><span>Prince-de-Galles</span></div>
+  <div class="swatch sw2 t-craie"><span>Rayure craie</span></div>
+  <div class="swatch sw3 t-velours"><span>Velours</span></div>
+  <div class="seal"><svg viewBox="0 0 100 100"><defs><path id="c" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs><text><textPath href="#c">Fait main · à Luxembourg · Sur mesure ·</textPath></text></svg><i>AP</i></div>
+ </div>
+</div></section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+ <span>Prise de mesures</span><span>Patron unique</span><span>Essayage sur toile</span><span>Bâti à la main</span><span>Boutonnières main</span><span>Livraison à l'atelier</span>
+ <span>Prise de mesures</span><span>Patron unique</span><span>Essayage sur toile</span><span>Bâti à la main</span><span>Boutonnières main</span><span>Livraison à l'atelier</span>
+</div></div>
+
+<section class="s" id="rdv"><div class="wrap">
+ <div class="head"><span class="eyebrow rv">Le savoir-faire</span><h2 class="rv" style="--i:1">Trois rendez-vous, <em>une pièce unique.</em></h2><p class="rv" style="--i:2">Pas de taille standard ni de patron modifié : nous dessinons le vôtre, puis nous l'ajustons sur vous jusqu'à ce qu'il tombe juste.</p></div>
+ <div class="story">
+  <div class="pin" aria-hidden="true"><div class="bignum"><span class="ring"></span><span class="ring r2"></span><span class="bobbin"></span><b class="on" data-n="0">I</b><b data-n="1"><em>II</em></b><b data-n="2">III</b></div></div>
+  <div class="steps"><span class="rail" aria-hidden="true"><i></i></span><ol style="list-style:none">
+   <li class="step on" data-step="0"><span class="dot" aria-hidden="true"></span><small>Premier rendez-vous · 1 h 30</small><h3>Les mesures et le choix</h3><p>Une trentaine de mesures, votre posture, vos habitudes. Puis le choix de l'étoffe, de la coupe, des revers et des boutons, parmi plus de deux cents échantillons.</p><ul><li>Une trentaine de mesures</li><li>Conseil de coupe</li><li>Choix de l'étoffe</li></ul></li>
+   <li class="step" data-step="1"><span class="dot" aria-hidden="true"></span><small>Deuxième rendez-vous · 3 à 4 semaines plus tard</small><h3>L'essayage sur toile</h3><p>La veste est montée en toile, à grands points de bâti. Nous corrigeons sur vous l'aplomb des épaules, la longueur des manches, l'ouverture du col.</p><ul><li>Bâti à la main</li><li>Retouches du patron</li><li>Second essayage si besoin</li></ul></li>
+   <li class="step" data-step="2"><span class="dot" aria-hidden="true"></span><small>Troisième rendez-vous · 6 à 8 semaines au total</small><h3>La livraison</h3><p>Finitions main, boutonnières cousues au fil de soie, dernier pressage. Vous repartez avec votre pièce, et votre patron reste à l'atelier pour les suivantes.</p><ul><li>Boutonnières main</li><li>Patron conservé</li><li>Entretien expliqué</li></ul></li>
+  </ol></div>
+ </div>
+</div></section>
+
+<section class="s light" id="etoffes"><div class="wrap">
+ <div class="head"><span class="eyebrow rv">Les étoffes</span><h2 class="rv" style="--i:1">Le nuancier, <em>à toucher du doigt.</em></h2><p class="rv" style="--i:2">Choisissez une étoffe pour voir son usage et sa saison. À l'atelier, vous les touchez toutes.</p></div>
+ <div class="nuancier">
+  <div class="fan" id="fan" role="group" aria-label="Échantillons d'étoffes">
+   <button type="button" style="--a:-36deg" data-k="0" aria-pressed="false" class="t-flanelle"><span class="lab"><b>Flanelle</b>Hiver</span></button>
+   <button type="button" style="--a:-22deg" data-k="1" aria-pressed="false" class="t-tweed"><span class="lab"><b>Tweed</b>Automne</span></button>
+   <button type="button" style="--a:-8deg" data-k="2" aria-pressed="true" class="t-galles"><span class="lab"><b>Prince-de-Galles</b>Toute saison</span></button>
+   <button type="button" style="--a:6deg" data-k="3" aria-pressed="false" class="t-craie"><span class="lab"><b>Rayure craie</b>Toute saison</span></button>
+   <button type="button" style="--a:20deg" data-k="4" aria-pressed="false" class="t-chevron"><span class="lab"><b>Chevron</b>Automne</span></button>
+   <button type="button" style="--a:34deg" data-k="5" aria-pressed="false" class="t-lin"><span class="lab"><b>Lin</b>Été</span></button>
+   <span class="pin-dot" aria-hidden="true"></span>
+  </div>
+  <div class="detail" aria-live="polite"><div class="swap" id="swap">
+   <span class="eyebrow">Toute saison</span><h3>Prince-de-Galles</h3><p>Le carreau le plus élégant du vestiaire masculin, discret de loin, riche de près. Idéal pour une veste seule ou un costume de bureau.</p>
+   <dl><dt>Grammage</dt><dd>280 à 320 g/m²</dd><dt>Usage</dt><dd>Costume, veste seule</dd><dt>Origine</dt><dd>Drap anglais ou italien</dd></dl>
+  </div><p style="margin-top:28px"><a class="lnk" href="#">Voir toutes les étoffes →</a></p></div>
+ </div>
+</div></section>
+
+<section class="s" id="pieces"><div class="wrap">
+ <div class="head"><span class="eyebrow rv">Sur mesure</span><h2 class="rv" style="--i:1">Ce que nous <em>coupons pour vous.</em></h2></div>
+ <div class="cards">
+  <a class="card rv" href="#" style="--i:0"><svg class="ico" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 6 L16 10 L8 16 L6 48 H48 L46 16 L38 10 Z M21 8 L27 30 L33 8 M27 30 V48"/></svg><h3>Le costume</h3><p>Deux ou trois pièces, droit ou croisé, pour le bureau comme pour le soir.</p><div class="price"><span>à partir de</span><b>2 400 €</b><span class="arr">→</span></div></a>
+  <a class="card rv" href="#" style="--i:1"><svg class="ico" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 6 L16 10 L8 16 L6 48 H48 L46 16 L38 10 Z M21 8 L27 26 L33 8 M14 34 h8 M32 34 h8"/></svg><h3>La veste seule</h3><p>Blazer, veste de tweed ou de lin, déstructurée ou construite.</p><div class="price"><span>à partir de</span><b>1 600 €</b><span class="arr">→</span></div></a>
+  <a class="card rv" href="#" style="--i:2"><svg class="ico" viewBox="0 0 54 54" aria-hidden="true"><path d="M20 8 L27 14 L34 8 L44 14 L46 48 H8 L10 14 Z M27 14 V48 M22 8 L27 20 L32 8"/></svg><h3>La chemise</h3><p>Col, poignets et coton choisis ; quatre chemises minimum la première fois.</p><div class="price"><span>à partir de</span><b>240 €</b><span class="arr">→</span></div></a>
+  <a class="card rv" href="#" style="--i:0"><svg class="ico" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 4 L14 9 L6 16 L4 52 H50 L48 16 L40 9 Z M20 6 L27 24 L34 6 M27 24 V52 M14 30 v6 M40 30 v6"/></svg><h3>Le manteau</h3><p>Pardessus, caban ou manteau croisé, dans un drap épais.</p><div class="price"><span>à partir de</span><b>2 900 €</b><span class="arr">→</span></div></a>
+  <a class="card rv" href="#" style="--i:1"><svg class="ico" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 6 L16 10 L8 16 L6 48 H48 L46 16 L38 10 Z M21 8 L27 30 L33 8"/><path d="M22 34 l5 -3 l5 3 l-5 3z"/></svg><h3>La cérémonie</h3><p>Mariage, smoking, jaquette : pour lui comme pour elle, prévu quatre mois avant.</p><div class="price"><span>à partir de</span><b>2 800 €</b><span class="arr">→</span></div></a>
+  <a class="card rv" href="#" style="--i:2"><svg class="ico" viewBox="0 0 54 54" aria-hidden="true"><circle cx="16" cy="40" r="6"/><circle cx="34" cy="40" r="6"/><path d="M20 35 L44 8 M30 35 L10 8"/></svg><h3>Les retouches</h3><p>Ajuster un vêtement de qualité acheté ailleurs, avec le même soin.</p><div class="price"><span>sur devis</span><b>dès 40 €</b><span class="arr">→</span></div></a>
+ </div>
+ <p class="note">Prix indiqués à titre d'exemple (site de démonstration), TVA luxembourgeoise comprise.</p>
+</div></section>
+
+<section class="s" style="padding-top:0"><div class="wrap">
+ <div class="nums">
+  <div class="rv"><b data-count="50" data-prefix="≈ ">≈ 50</b><span>heures de travail main pour un costume*</span></div>
+  <div class="rv" style="--i:1"><b data-count="30">30</b><span>mesures prises au premier rendez-vous</span></div>
+  <div class="rv" style="--i:2"><b data-count="200" data-suffix="+">200+</b><span>échantillons d'étoffes à l'atelier</span></div>
+  <div class="rv" style="--i:3"><b>3</b><span>langues d'accueil : français, allemand, anglais</span></div>
+ </div>
+ <p class="note">* Durées et quantités indicatives, données à titre d'exemple pour cette démonstration.</p>
+</div></section>
+
+<section class="manifest"><div class="wrap">
+ <p id="manifest">Un vêtement sur mesure ne se remarque pas au premier regard. Il se remarque à la façon dont vous le portez, le soir, sans y penser.</p>
+ <div class="sig">L'atelier</div>
+</div></section>
+
+<section class="final" id="contact">
+ <div class="loop" aria-hidden="true"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="196" fill="none" stroke="#C9A45C" stroke-opacity=".3" stroke-dasharray="8 6"/><circle cx="200" cy="200" r="150" fill="none" stroke="#C9A45C" stroke-opacity=".14"/><circle cx="200" cy="4" r="4" fill="#C9A45C"/></svg></div>
+ <div class="wrap">
+  <span class="eyebrow rv">Premier rendez-vous</span>
+  <h2 class="rv" style="--i:1">Votre premier costume <em>commence ici.</em></h2>
+  <p class="rv" style="--i:2">Une heure trente à l'atelier, sans engagement : nous prenons vos mesures et parlons de ce que vous aimez porter.</p>
+  <div class="cta rv" style="--i:3"><a class="btn" href="#">Réserver une séance de mesures <span class="ar">→</span></a><a class="btn ghost" href="#">Nous écrire</a></div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <div class="grid">
+  <div><a class="logo" href="#"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="#C9A45C"/><text x="21" y="26.5" text-anchor="middle" font-family="Bodoni Moda,serif" font-style="italic" font-size="15" fill="#F3EDE2">AP</text></svg><span><b>Atelier Pétrusse</b><small>Tailleur · Luxembourg</small></span></a><p style="margin-top:18px;max-width:320px">Tailleur sur mesure pour hommes et femmes, dans la ville basse de Luxembourg.</p></div>
+  <div><h4>L'atelier</h4><ul><li>Rue fictive 12 (adresse de démonstration)</li><li>L-0000 Luxembourg-Grund</li><li>+352 00 00 0 (numéro fictif)</li></ul></div>
+  <div><h4>Horaires</h4><ul><li>Mardi – vendredi : 10 h – 19 h</li><li>Samedi : 10 h – 17 h</li><li>Sur rendez-vous</li></ul></div>
+  <div><h4>Le site</h4><ul><li><a href="#">Sur mesure</a></li><li><a href="#">Étoffes</a></li><li><a href="#">Mariage</a></li><li><a href="#">Retouches</a></li></ul></div>
+ </div>
+ <div class="legal"><a href="#">Mentions légales</a><a href="#">Confidentialité</a><span>RCS B 000000 (fictif)</span><span>Démo, entreprise fictive</span></div>
+ <div class="big" aria-hidden="true">Atelier Pétrusse</div>
+</div></footer>
+
+<div class="mbar"><a class="btn ghost" href="#rdv">Savoir-faire</a><a class="btn" href="#contact">Rendez-vous</a></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<script>
+(()=>{
+ const root=document.documentElement;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // pause globale des boucles (WCAG 2.2.2)
+ const pb=document.getElementById('pause');
+ pb.addEventListener('click',()=>{const p=root.classList.toggle('paused');pb.setAttribute('aria-pressed',p);pb.textContent=p?'Reprendre les animations':'Mettre les animations en pause'});
+ // révélations
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+ // récit des trois rendez-vous
+ const steps=[...document.querySelectorAll('.step')],nums=[...document.querySelectorAll('.bignum b')],rail=document.querySelector('.steps .rail i'),list=document.querySelector('.steps');
+ const setStep=n=>{steps.forEach((s,i)=>s.classList.toggle('on',i===n));nums.forEach((b,i)=>b.classList.toggle('on',i===n))};
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStep(+e.target.dataset.step)}),{rootMargin:'-45% 0px -45% 0px'});
+ steps.forEach(s=>so.observe(s));
+ // manifeste mot à mot
+ const m=document.getElementById('manifest');
+ m.innerHTML=m.textContent.split(' ').map(w=>'<span class="w">'+w+'</span>').join(' ');
+ const words=[...m.querySelectorAll('.w')];
+ let ticking=false;
+ const onScroll=()=>{ticking=false;
+  const r=list.getBoundingClientRect(),vh=innerHeight;
+  rail.style.setProperty('--p',Math.min(1,Math.max(0,(vh*.5-r.top)/r.height)).toFixed(3));
+  const mr=m.getBoundingClientRect();const k=Math.min(1,Math.max(0,(vh*.85-mr.top)/(mr.height+vh*.35)));
+  const lit=Math.round(k*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<lit));
+ };
+ addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+ // nuancier
+ const data=[
+  ['Hiver','Flanelle','Douce, chaude et légèrement duveteuse : la laine des costumes d\'hiver et des pantalons gris.','340 à 400 g/m²','Costume, pantalon','Drap anglais'],
+  ['Automne','Tweed','Une laine robuste aux fils mêlés, pour les vestes de week-end et les manteaux courts.','400 à 500 g/m²','Veste seule, manteau','Écosse ou Irlande'],
+  ['Toute saison','Prince-de-Galles','Le carreau le plus élégant du vestiaire masculin, discret de loin, riche de près. Idéal pour une veste seule ou un costume de bureau.','280 à 320 g/m²','Costume, veste seule','Drap anglais ou italien'],
+  ['Toute saison','Rayure craie','Une fine rayure claire sur fond sombre, l\'étoffe classique du costume d\'affaires.','260 à 300 g/m²','Costume deux ou trois pièces','Laine italienne'],
+  ['Automne','Chevron','Un tissage en arêtes de poisson qui donne du relief sans motif voyant.','320 à 380 g/m²','Veste, manteau','Drap anglais'],
+  ['Été','Lin','Léger et respirant, il se froisse avec élégance : pour les mariages d\'été et les vestes déstructurées.','220 à 260 g/m²','Veste, costume d\'été','Lin d\'Europe']];
+ const fan=document.getElementById('fan'),swap=document.getElementById('swap');
+ const fo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fan.classList.add('open');fo.disconnect()}}),{threshold:.35});fo.observe(fan);
+ fan.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  fan.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const d=data[+b.dataset.k];swap.classList.add('out');
+  setTimeout(()=>{swap.innerHTML=`<span class="eyebrow">${d[0]}</span><h3>${d[1]}</h3><p>${d[2]}</p><dl><dt>Grammage</dt><dd>${d[3]}</dd><dt>Usage</dt><dd>${d[4]}</dd><dt>Origine</dt><dd>${d[5]}</dd></dl>`;swap.classList.remove('out')},reduce?0:300);
+ }));
+ // compteurs
+ const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);if(reduce)return;
+  const el=e.target,t=+el.dataset.count,p=el.dataset.prefix||'',s=el.dataset.suffix||'',t0=performance.now();
+  const f=now=>{const k=Math.min(1,(now-t0)/1600),v=Math.round(t*(1-Math.pow(1-k,3)));el.textContent=p+v+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
+ document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+ // curseur bobine
+ if(!reduce&&matchMedia('(pointer:fine)').matches){const c=document.querySelector('.cursor');
+  addEventListener('pointermove',e=>{c.classList.add('on');c.style.transform=`translate(${e.clientX}px,${e.clientY}px)`},{passive:true});
+  document.querySelectorAll('a,button').forEach(a=>{a.addEventListener('pointerenter',()=>c.classList.add('big'));a.addEventListener('pointerleave',()=>c.classList.remove('big'))});}
+})();
+</script>
+</body></html>

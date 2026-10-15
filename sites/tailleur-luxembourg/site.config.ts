@@ -81,7 +81,7 @@ export const footerColumns = { collection: ["bespoke", "cloths", "wedding", "alt
 // ─── Photos (public/demo/tailleur-luxembourg/images ; crédits dans CREDITS.md) ─
 
 export const images = {
-  hero: `${SITE_BASE}/images/hero-geste-noir.webp`,
+  hero: `${SITE_BASE}/images/hero-smoking.webp`,
   suit: `${SITE_BASE}/images/costume.webp`,
   jacket: `${SITE_BASE}/images/veste.webp`,
   womensSuit: `${SITE_BASE}/images/tailleur-femme.webp`,
@@ -98,6 +98,9 @@ export const images = {
   lookManBlue: `${SITE_BASE}/images/lookbook-homme-bleu.webp`,
   lookFormBlack: `${SITE_BASE}/images/lookbook-buste-noir.webp`,
   wedding: `${SITE_BASE}/images/mariage-smoking.webp`,
+  /** Veste du nuancier : photo claire en niveaux de gris et masque de la veste seule (même cadrage, 720 × 900). */
+  swatchJacket: `${SITE_BASE}/images/veste-nuancier-complete.webp`,
+  swatchJacketMask: `${SITE_BASE}/images/veste-nuancier-complete-masque.webp`,
 } as const;
 export type ImageKey = keyof typeof images;
 
@@ -113,7 +116,7 @@ export type PieceId = (typeof pieceIds)[number];
 export const pieces: Record<PieceId, { image: ImageKey; from: number; weeks: { min: number; max: number }; fittings: number; focus?: string }> = {
   suit: { image: "suit", from: 2400, weeks: { min: 6, max: 8 }, fittings: 2 },
   jacket: { image: "jacket", from: 1600, weeks: { min: 5, max: 7 }, fittings: 2, focus: "50% 30%" },
-  womensSuit: { image: "womensSuit", from: 2200, weeks: { min: 6, max: 8 }, fittings: 2 },
+  womensSuit: { image: "womensSuit", from: 2200, weeks: { min: 6, max: 8 }, fittings: 2, focus: "50% 22%" },
   coat: { image: "coat", from: 2900, weeks: { min: 7, max: 9 }, fittings: 2, focus: "50% 85%" },
   shirt: { image: "shirt", from: 240, weeks: { min: 3, max: 4 }, fittings: 1 },
   threePiece: { image: "threePiece", from: 2900, weeks: { min: 7, max: 9 }, fittings: 2 },

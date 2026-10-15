@@ -26,7 +26,8 @@ type PieceText = {
   included: string[];
   faq: Faq[];
 };
-type ClothText = { name: string; season: string; text: string; use: string; origin: string };
+/** `jacket` : texte alternatif de la veste du nuancier habillée de cette étoffe. */
+type ClothText = { name: string; season: string; text: string; use: string; origin: string; jacket: string };
 type LegalPage = { seo: Seo; h1: string; intro: string; updated: string; sections: TextSection[] };
 
 export const fr = {
@@ -105,7 +106,7 @@ export const fr = {
       kicker: "Costumes sur mesure · Luxembourg",
       lines: ["Un costume", "qui n’existe", "qu’une fois."],
       lead: "Costumes, vestes, manteaux et chemises coupés à vos mesures, dans l’étoffe que vous avez choisie. Pour elle comme pour lui.",
-      imageAlt: "Mains qui boutonnent une veste de costume sombre, montre au poignet, en noir et blanc",
+      imageAlt: "Mains qui ferment la veste d’un smoking noir, nœud papillon, chemise plissée et montre, en noir et blanc",
       chipsLabel: "Les pièces",
       hotspots: [
         { name: "le revers", title: "Revers roulé main", text: "Il garde sa courbe sans repassage, porté ouvert comme fermé." },
@@ -204,7 +205,7 @@ export const fr = {
         slug: "tailleur-femme",
         name: "Le tailleur femme",
         summary: "Veste et pantalon ou jupe, coupés sur votre silhouette.",
-        imageAlt: "Tailleur croisé bleu glacier porté par une femme",
+        imageAlt: "Tailleur-pantalon noir, veste croisée cintrée, porté par une femme",
         seoTitle: "Tailleur femme sur mesure à Luxembourg — Atelier Pétrusse",
         seoDescription: "Tailleur femme sur mesure à Luxembourg : veste cintrée, pantalon ou jupe, coupés sur votre silhouette et non sur un modèle. Exemple de prix et de délai.",
         intro: [
@@ -290,12 +291,12 @@ export const fr = {
       "Vous pouvez apporter votre propre étoffe : nous vérifions ensemble qu’elle convient à la pièce.",
     ],
     items: {
-      flannel: { name: "Flanelle", season: "Hiver", text: "Douce, chaude et légèrement duveteuse : la laine des costumes d’hiver et des pantalons gris.", use: "Costume, pantalon", origin: "Drap anglais" },
-      tweed: { name: "Tweed", season: "Automne", text: "Une laine robuste aux fils mêlés, pour les vestes de week-end et les manteaux courts.", use: "Veste seule, manteau", origin: "Écosse ou Irlande" },
-      glen: { name: "Prince-de-galles", season: "Toute saison", text: "Le carreau le plus élégant du vestiaire masculin, discret de loin, riche de près. Idéal pour une veste seule ou un costume de bureau.", use: "Costume, veste seule", origin: "Drap anglais ou italien" },
-      chalk: { name: "Rayure craie", season: "Toute saison", text: "Une fine rayure claire sur fond sombre, l’étoffe classique du costume d’affaires.", use: "Costume deux ou trois pièces", origin: "Laine italienne" },
-      herringbone: { name: "Chevron", season: "Automne", text: "Un tissage en arêtes de poisson qui donne du relief sans motif voyant.", use: "Veste, manteau", origin: "Drap anglais" },
-      linen: { name: "Lin", season: "Été", text: "Léger et respirant, il se froisse avec élégance : pour les mariages d’été et les vestes déstructurées.", use: "Veste, costume d’été", origin: "Lin d’Europe" },
+      flannel: { name: "Flanelle", season: "Hiver", text: "Douce, chaude et légèrement duveteuse : la laine des costumes d’hiver et des pantalons gris.", use: "Costume, pantalon", origin: "Drap anglais", jacket: "Veste de costume en flanelle grise" },
+      tweed: { name: "Tweed", season: "Automne", text: "Une laine robuste aux fils mêlés, pour les vestes de week-end et les manteaux courts.", use: "Veste seule, manteau", origin: "Écosse ou Irlande", jacket: "Veste de costume en tweed vert olive" },
+      glen: { name: "Prince-de-galles", season: "Toute saison", text: "Le carreau le plus élégant du vestiaire masculin, discret de loin, riche de près. Idéal pour une veste seule ou un costume de bureau.", use: "Costume, veste seule", origin: "Drap anglais ou italien", jacket: "Veste de costume en prince-de-galles gris" },
+      chalk: { name: "Rayure craie", season: "Toute saison", text: "Une fine rayure claire sur fond sombre, l’étoffe classique du costume d’affaires.", use: "Costume deux ou trois pièces", origin: "Laine italienne", jacket: "Veste de costume à rayure craie, bleu nuit" },
+      herringbone: { name: "Chevron", season: "Automne", text: "Un tissage en arêtes de poisson qui donne du relief sans motif voyant.", use: "Veste, manteau", origin: "Drap anglais", jacket: "Veste de costume en chevron brun" },
+      linen: { name: "Lin", season: "Été", text: "Léger et respirant, il se froisse avec élégance : pour les mariages d’été et les vestes déstructurées.", use: "Veste, costume d’été", origin: "Lin d’Europe", jacket: "Veste de costume en lin naturel" },
     } satisfies Record<ClothId, ClothText>,
   },
 

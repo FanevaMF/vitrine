@@ -5,7 +5,7 @@ import { Reveal } from "@/sites/tailleur-luxembourg/components/ui/Reveal";
 import { Section, SectionHead } from "@/sites/tailleur-luxembourg/components/ui/Section";
 import { Nuancier } from "@/sites/tailleur-luxembourg/components/sections/Nuancier";
 import { PageIntro } from "@/sites/tailleur-luxembourg/components/sections/PageIntro";
-import { defaultCloth } from "@/sites/tailleur-luxembourg/site.config";
+import { defaultCloth, images } from "@/sites/tailleur-luxembourg/site.config";
 import { getContent, getLocale } from "@/sites/tailleur-luxembourg/i18n/dictionary";
 import { pathsInAllLocales, routePath } from "@/sites/tailleur-luxembourg/i18n/routes";
 import { buildMetadata } from "@/sites/tailleur-luxembourg/lib/seo";
@@ -28,7 +28,7 @@ export default async function Page() {
 
       <Section tone="alt" labelledBy="cloths-fan">
         <SectionHead id="cloths-fan" title={c.home.cloths.title} highlight={c.home.cloths.highlight} text={c.home.cloths.text} />
-        <Nuancier items={cards} defaultId={defaultCloth} groupLabel={c.home.cloths.groupLabel} labels={p.labels} link={{ label: c.ctas.appointment, href: routePath(lang, "appointment") }} />
+        <Nuancier items={cards} defaultId={defaultCloth} groupLabel={c.home.cloths.groupLabel} labels={p.labels} link={{ label: c.ctas.appointment, href: routePath(lang, "appointment") }} jacket={{ src: images.swatchJacket, mask: images.swatchJacketMask }} />
       </Section>
 
       <Section labelledBy="cloths-list">

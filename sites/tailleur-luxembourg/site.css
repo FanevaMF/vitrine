@@ -565,6 +565,64 @@ html[data-paused] *::after {
   transform: translateY(10px);
 }
 
+/* Veste du nuancier (JacketPreview) : photo d'une veste claire en niveaux de gris ; le motif de l'étoffe (.cloth-<id>,
+   réduit de moitié pour l'échelle d'une vraie veste) est appliqué en « multiply » à l'intérieur du masque de la veste,
+   puis la photo revient en « soft-light » pour les reflets. Le nouveau tissu « tombe » des épaules. */
+.jacket-masked {
+  -webkit-mask: var(--jacket-mask) 0 0 / 100% 100% no-repeat;
+  mask: var(--jacket-mask) 0 0 / 100% 100% no-repeat;
+}
+
+.jacket-fabric {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+  transition: opacity 400ms var(--ease-out);
+}
+
+[data-loading] > .jacket-fabric {
+  opacity: 0;
+}
+
+.jacket-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.jacket-layer > span {
+  position: absolute;
+  inset: -50%;
+  transform: scale(0.5);
+}
+
+.jacket-shine {
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
+}
+
+.jacket-layer[data-enter] {
+  animation: jacket-drape 700ms var(--ease-out) both;
+}
+
+@keyframes jacket-drape {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+/* Mouvement réduit ou animations en pause : le tissu change d'un coup (jamais figé à mi-course). */
+@media (prefers-reduced-motion: reduce) {
+  .jacket-layer[data-enter] {
+    animation: none;
+  }
+}
+
+html[data-paused] .jacket-layer[data-enter] {
+  animation: none;
+}
+
 /* Motifs des étoffes (décoratifs, CSS seulement) */
 .cloth-flannel {
   background:
@@ -587,10 +645,13 @@ html[data-paused] *::after {
     repeating-linear-gradient(45deg, #3b3f48 0 2px, #2f333b 2px 4px);
 }
 
+/* Rayure craie : trait fin aux bords poudrés (comme tracé à la craie) sur un drap bleu marine au grain de sergé */
 .cloth-chalk {
   background:
-    repeating-linear-gradient(90deg, transparent 0 13px, rgb(243 237 226 / 0.55) 13px 14px),
-    #1a2338;
+    repeating-linear-gradient(90deg, transparent 0 10px, rgb(243 237 226 / 0.1) 10.5px, rgb(243 237 226 / 0.36) 11.5px, rgb(243 237 226 / 0.1) 12.5px, transparent 13px 16px),
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.04) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 4px),
+    #26324f;
 }
 
 .cloth-herringbone {

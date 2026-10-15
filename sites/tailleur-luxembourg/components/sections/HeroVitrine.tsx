@@ -19,11 +19,11 @@ type Props = {
   seal: string;
 };
 
-/** Positions des points d'intérêt sur la photo (geste qui boutonne la veste) : revers, boutonnière, manche. */
+/** Positions des points d'intérêt sur la photo (smoking, mains qui ferment la veste) : revers, boutonnière, manche à la montre. */
 const SPOTS = [
-  { x: "64%", y: "20%", side: "left" },
-  { x: "56%", y: "40%", side: "left" },
-  { x: "86%", y: "47%", side: "left" },
+  { x: "28%", y: "30%", side: "right" },
+  { x: "47%", y: "67%", side: "right" },
+  { x: "72%", y: "86%", side: "left" },
 ] as const;
 
 /**

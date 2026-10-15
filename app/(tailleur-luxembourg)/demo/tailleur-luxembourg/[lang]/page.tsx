@@ -51,6 +51,11 @@ export default async function HomePage() {
       />
       <Marquee items={h.marquee} />
 
+      <Section id="etoffes" labelledBy="home-cloths" tone="alt">
+        <SectionHead id="home-cloths" kicker={h.cloths.kicker} title={h.cloths.title} highlight={h.cloths.highlight} text={h.cloths.text} />
+        <Nuancier items={clothCards(c)} defaultId={defaultCloth} groupLabel={h.cloths.groupLabel} labels={c.cloths.labels} link={{ label: h.cloths.link, href: routePath(lang, "cloths") }} jacket={{ src: images.swatchJacket, mask: images.swatchJacketMask }} />
+      </Section>
+
       <Section id="collection" labelledBy="home-collection">
         <SectionHead
           id="home-collection"
@@ -109,11 +114,6 @@ export default async function HomePage() {
             </div>
           </Reveal>
         </Lookbook>
-      </Section>
-
-      <Section id="etoffes" labelledBy="home-cloths" tone="alt">
-        <SectionHead id="home-cloths" kicker={h.cloths.kicker} title={h.cloths.title} highlight={h.cloths.highlight} text={h.cloths.text} />
-        <Nuancier items={clothCards(c)} defaultId={defaultCloth} groupLabel={h.cloths.groupLabel} labels={c.cloths.labels} link={{ label: h.cloths.link, href: routePath(lang, "cloths") }} />
       </Section>
 
       <Section labelledBy="home-steps">

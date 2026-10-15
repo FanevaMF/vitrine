@@ -76,7 +76,7 @@ export const de: Content = {
       kicker: "Maßanzüge · Luxemburg",
       lines: ["Ein Anzug,", "den es nur", "einmal gibt."],
       lead: "Anzüge, Sakkos, Mäntel und Hemden, nach Ihren Maßen geschnitten, aus dem Stoff Ihrer Wahl. Für Damen wie für Herren.",
-      imageAlt: "Hände knöpfen ein dunkles Sakko zu, Uhr am Handgelenk, in Schwarzweiß",
+      imageAlt: "Hände schließen ein schwarzes Smokingsakko, Fliege, Plissee-Hemd und Uhr, in Schwarzweiß",
       chipsLabel: "Die Stücke",
       hotspots: [
         { name: "das Revers", title: "Von Hand gerolltes Revers", text: "Es behält seine Wölbung ohne Bügeln, offen wie geschlossen getragen." },
@@ -174,7 +174,7 @@ export const de: Content = {
         slug: "damenkostuem",
         name: "Das Damenkostüm",
         summary: "Blazer und Hose oder Rock, nach Ihrer Silhouette geschnitten.",
-        imageAlt: "Gletscherblaues zweireihiges Kostüm, von einer Frau getragen",
+        imageAlt: "Taillierter schwarzer Zweireiher mit gerader Hose, von einer Frau getragen",
         seoTitle: "Damenkostüm nach Maß in Luxemburg — Atelier Pétrusse",
         seoDescription: "Damenkostüm nach Maß in Luxemburg: taillierter Blazer, Hose oder Rock, nach Ihrer Silhouette statt nach einem Modell geschnitten. Beispielpreis und Lieferzeit.",
         intro: [
@@ -260,12 +260,12 @@ export const de: Content = {
       "Sie können Ihren eigenen Stoff mitbringen: Wir prüfen gemeinsam, ob er für das Stück geeignet ist.",
     ],
     items: {
-      flannel: { name: "Flanell", season: "Winter", text: "Weich, warm und leicht angeraut: die Wolle der Winteranzüge und grauen Hosen.", use: "Anzug, Hose", origin: "Englisches Tuch" },
-      tweed: { name: "Tweed", season: "Herbst", text: "Eine robuste Wolle mit melierten Garnen, für Wochenendsakkos und kurze Mäntel.", use: "Sakko, Mantel", origin: "Schottland oder Irland" },
-      glen: { name: "Glencheck", season: "Ganzjährig", text: "Das eleganteste Karo der Herrengarderobe, von Weitem dezent, aus der Nähe reich. Ideal für ein Sakko oder einen Büroanzug.", use: "Anzug, Sakko", origin: "Englisches oder italienisches Tuch" },
-      chalk: { name: "Kreidestreifen", season: "Ganzjährig", text: "Ein feiner heller Streifen auf dunklem Grund, der klassische Stoff des Geschäftsanzugs.", use: "Zwei- oder dreiteiliger Anzug", origin: "Italienische Wolle" },
-      herringbone: { name: "Fischgrat", season: "Herbst", text: "Eine Bindung im Fischgratmuster, die Struktur gibt, ohne aufzufallen.", use: "Sakko, Mantel", origin: "Englisches Tuch" },
-      linen: { name: "Leinen", season: "Sommer", text: "Leicht und atmungsaktiv, knittert mit Eleganz: für Sommerhochzeiten und unkonstruierte Sakkos.", use: "Sakko, Sommeranzug", origin: "Europäisches Leinen" },
+      flannel: { name: "Flanell", season: "Winter", text: "Weich, warm und leicht angeraut: die Wolle der Winteranzüge und grauen Hosen.", use: "Anzug, Hose", origin: "Englisches Tuch", jacket: "Sakko aus grauem Flanell" },
+      tweed: { name: "Tweed", season: "Herbst", text: "Eine robuste Wolle mit melierten Garnen, für Wochenendsakkos und kurze Mäntel.", use: "Sakko, Mantel", origin: "Schottland oder Irland", jacket: "Sakko aus olivgrünem Tweed" },
+      glen: { name: "Glencheck", season: "Ganzjährig", text: "Das eleganteste Karo der Herrengarderobe, von Weitem dezent, aus der Nähe reich. Ideal für ein Sakko oder einen Büroanzug.", use: "Anzug, Sakko", origin: "Englisches oder italienisches Tuch", jacket: "Sakko aus grauem Glencheck" },
+      chalk: { name: "Kreidestreifen", season: "Ganzjährig", text: "Ein feiner heller Streifen auf dunklem Grund, der klassische Stoff des Geschäftsanzugs.", use: "Zwei- oder dreiteiliger Anzug", origin: "Italienische Wolle", jacket: "Sakko mit Kreidestreifen in Nachtblau" },
+      herringbone: { name: "Fischgrat", season: "Herbst", text: "Eine Bindung im Fischgratmuster, die Struktur gibt, ohne aufzufallen.", use: "Sakko, Mantel", origin: "Englisches Tuch", jacket: "Sakko aus braunem Fischgrat" },
+      linen: { name: "Leinen", season: "Sommer", text: "Leicht und atmungsaktiv, knittert mit Eleganz: für Sommerhochzeiten und unkonstruierte Sakkos.", use: "Sakko, Sommeranzug", origin: "Europäisches Leinen", jacket: "Sakko aus naturfarbenem Leinen" },
     },
   },
 

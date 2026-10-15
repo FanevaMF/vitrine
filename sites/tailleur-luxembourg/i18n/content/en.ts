@@ -76,7 +76,7 @@ export const en: Content = {
       kicker: "Bespoke suits · Luxembourg",
       lines: ["A suit", "that exists", "only once."],
       lead: "Suits, jackets, coats and shirts cut to your measurements, in the cloth you have chosen. For women and men alike.",
-      imageAlt: "Hands buttoning a dark suit jacket, watch on the wrist, in black and white",
+      imageAlt: "Hands fastening a black dinner jacket, bow tie, pleated shirt and watch, in black and white",
       chipsLabel: "The pieces",
       hotspots: [
         { name: "the lapel", title: "Hand-rolled lapel", text: "It keeps its curve without pressing, worn open or closed." },
@@ -174,7 +174,7 @@ export const en: Content = {
         slug: "womens-suit",
         name: "The women’s suit",
         summary: "Jacket and trousers or skirt, cut to your silhouette.",
-        imageAlt: "Ice-blue double-breasted suit worn by a woman",
+        imageAlt: "Fitted black double-breasted jacket and straight trousers worn by a woman",
         seoTitle: "Bespoke women’s suit in Luxembourg — Atelier Pétrusse",
         seoDescription: "Bespoke women’s suit in Luxembourg: fitted jacket, trousers or skirt, cut to your own silhouette rather than from a model. Example price and lead time.",
         intro: [
@@ -260,12 +260,12 @@ export const en: Content = {
       "You can bring your own cloth: we check together that it suits the piece.",
     ],
     items: {
-      flannel: { name: "Flannel", season: "Winter", text: "Soft, warm and slightly brushed: the wool of winter suits and grey trousers.", use: "Suit, trousers", origin: "English cloth" },
-      tweed: { name: "Tweed", season: "Autumn", text: "A sturdy wool with mixed yarns, for weekend jackets and short coats.", use: "Jacket, coat", origin: "Scotland or Ireland" },
-      glen: { name: "Prince of Wales check", season: "All year", text: "The most elegant check in the men’s wardrobe, discreet from afar, rich up close. Ideal for a separate jacket or an office suit.", use: "Suit, jacket", origin: "English or Italian cloth" },
-      chalk: { name: "Chalk stripe", season: "All year", text: "A fine light stripe on a dark ground, the classic cloth of the business suit.", use: "Two or three-piece suit", origin: "Italian wool" },
-      herringbone: { name: "Herringbone", season: "Autumn", text: "A fishbone weave that adds texture without a loud pattern.", use: "Jacket, coat", origin: "English cloth" },
-      linen: { name: "Linen", season: "Summer", text: "Light and breathable, it creases elegantly: for summer weddings and unstructured jackets.", use: "Jacket, summer suit", origin: "European linen" },
+      flannel: { name: "Flannel", season: "Winter", text: "Soft, warm and slightly brushed: the wool of winter suits and grey trousers.", use: "Suit, trousers", origin: "English cloth", jacket: "Suit jacket in grey flannel" },
+      tweed: { name: "Tweed", season: "Autumn", text: "A sturdy wool with mixed yarns, for weekend jackets and short coats.", use: "Jacket, coat", origin: "Scotland or Ireland", jacket: "Suit jacket in olive-green tweed" },
+      glen: { name: "Prince of Wales check", season: "All year", text: "The most elegant check in the men’s wardrobe, discreet from afar, rich up close. Ideal for a separate jacket or an office suit.", use: "Suit, jacket", origin: "English or Italian cloth", jacket: "Suit jacket in grey Prince of Wales check" },
+      chalk: { name: "Chalk stripe", season: "All year", text: "A fine light stripe on a dark ground, the classic cloth of the business suit.", use: "Two or three-piece suit", origin: "Italian wool", jacket: "Suit jacket in midnight-blue chalk stripe" },
+      herringbone: { name: "Herringbone", season: "Autumn", text: "A fishbone weave that adds texture without a loud pattern.", use: "Jacket, coat", origin: "English cloth", jacket: "Suit jacket in brown herringbone" },
+      linen: { name: "Linen", season: "Summer", text: "Light and breathable, it creases elegantly: for summer weddings and unstructured jackets.", use: "Jacket, summer suit", origin: "European linen", jacket: "Suit jacket in natural linen" },
     },
   },
 
